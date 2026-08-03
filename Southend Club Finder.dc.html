@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-c8255c1a-c4de-495b-9750-fe9e50ab7a2f/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-heading-weight: 600;
+    --color-accent: #2b7897;
+    --color-accent-100: #e9f3f8;
+    --color-accent-200: #c9e3ee;
+    --color-accent-300: #9ecfe1;
+    --color-accent-400: #63aecb;
+    --color-accent-500: #3d8fb0;
+    --color-accent-600: #226a89;
+    --color-accent-700: #1a5570;
+    --color-accent-800: #143f53;
+    --color-accent-900: #0e2c3a;
+  }
+  html, body { margin: 0; background: var(--color-bg); }
+  a { color: var(--color-accent); }
+  a:hover { color: var(--color-accent-700); }
+</style>
+</helmet>
+<div style="min-height:100%;background:var(--color-bg);padding-bottom:var(--space-8);overflow:hidden">
+
+  <nav class="nav" style="max-width:1160px;margin:0 auto;width:100%">
+    <span class="nav-brand" style="font-weight:400"><span style="color:var(--color-accent);font-weight:700">Southend</span> Club &amp; Group Finder</span>
+    <a href="#grid">Browse</a>
+    <a href="#suggest">Suggest a club</a>
+  </nav>
+
+  <header style="position:relative;max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
+    <div style="position:absolute;top:-40px;right:-30px;width:280px;height:280px;border-radius:50%;background:var(--color-accent-200);opacity:.5;filter:blur(2px);pointer-events:none"></div>
+    <div style="position:absolute;top:120px;right:180px;width:120px;height:120px;border-radius:50%;background:var(--color-accent-2-200);opacity:.55;pointer-events:none"></div>
+    <div style="position:relative;max-width:640px">
+      <h1 style="font-size:52px;margin:0 0 var(--space-3);line-height:1.05">Find clubs and groups near you.</h1>
+      <p style="font-size:19px;max-width:560px">Looking to try something new? Find a group here – for kids, families, and grown-ups looking to meet people.</p>
+    </div>
+  </header>
+
+  <section style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">
+    <div class="card elev-sm" style="padding:var(--space-4);gap:var(--space-4)">
+
+      <div style="display:flex;align-items:center;gap:var(--space-2);background:var(--color-bg);border:1px solid var(--color-divider);border-radius:999px;padding:6px 16px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent);flex:none"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input class="input" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search by name or keyword – walking, Lego, martial arts…" style="border:none;background:transparent;padding-left:0;min-height:32px" />
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)">Category</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ catChips }}" as="chip" hint-placeholder-count="6">
+            <button type="button" style="{{ chip.style }}" onClick="{{ chip.onClick }}">{{ chip.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)">Age range</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ ageChips }}" as="chip" hint-placeholder-count="5">
+              <button type="button" style="{{ chip.style }}" onClick="{{ chip.onClick }}">{{ chip.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)">Cost</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ costChips }}" as="chip" hint-placeholder-count="4">
+              <button type="button" style="{{ chip.style }}" onClick="{{ chip.onClick }}">{{ chip.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)">Area of Southend</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ areaChips }}" as="chip" hint-placeholder-count="8">
+            <button type="button" style="{{ chip.style }}" onClick="{{ chip.onClick }}">{{ chip.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;border-top:1px solid var(--color-divider);padding-top:var(--space-3)">
+        <span style="font-size:14px"><strong>{{ count }}</strong> of {{ total }} clubs</span>
+        <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="btn btn-ghost" onClick="{{ clearAll }}">Clear all filters</button>
+        </sc-if>
+      </div>
+
+    </div>
+  </section>
+
+  <main id="grid" style="max-width:1160px;margin:var(--space-6) auto 0;padding:0 var(--space-4)">
+    <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;gap:var(--space-3);grid-template-columns: repeat(auto-fill, minmax({{ minW }}px, 1fr))">
+        <sc-for list="{{ cards }}" as="c" hint-placeholder-count="9">
+          <div class="card elev-sm" style="gap:var(--space-3)">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="tag tag-outline">{{ c.cat }}</span>
+              <span class="{{ c.costTag }}">{{ c.cost }}</span>
+              <sc-if value="{{ c.charity }}" hint-placeholder-val="{{ false }}">
+                <span class="tag tag-neutral">Charity-run</span>
+              </sc-if>
+            </div>
+            <h3 class="card-title" style="font-size:20px">{{ c.name }}</h3>
+            <p class="card-body" style="font-size:14px;line-height:1.5">{{ c.desc }}</p>
+            <div class="card-meta" style="flex-wrap:wrap;gap:4px 14px">
+              <span style="display:inline-flex;align-items:center;gap:5px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                {{ c.area }}
+              </span>
+              <span>{{ c.ageLabel }}</span>
+              <span>{{ c.day }}</span>
+            </div>
+            <a class="btn btn-secondary" href="{{ c.join }}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)" style-hover="background:var(--color-accent-200);border-color:var(--color-accent-300)">
+              {{ c.joinLabel }}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="align-items:flex-start;text-align:left;padding:var(--space-6);gap:var(--space-2)">
+        <h3 style="font-size:22px">No clubs match just yet.</h3>
+        <p class="text-muted" style="max-width:420px">Try widening a filter – or clear them all and start again. And if you know a group we're missing, please add it below.</p>
+        <button type="button" class="btn btn-primary" onClick="{{ clearAll }}" style="margin-top:var(--space-2)">Clear all filters</button>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{ showSuggest }}" hint-placeholder-val="{{ true }}">
+    <section id="suggest" style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
+      <div style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
+        <div style="position:absolute;bottom:-50px;right:-30px;width:220px;height:220px;border-radius:50%;background:var(--color-accent-2-200);opacity:.6;pointer-events:none"></div>
+        <div style="position:relative;max-width:560px">
+          <span class="tag tag-accent-2">Help it grow</span>
+          <h2 style="font-size:34px;margin:var(--space-2) 0 var(--space-3)">Know a club we've missed?</h2>
+          <p style="font-size:17px;max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener">
+              Suggest a club
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener">
+              Make a correction
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <footer style="max-width:1160px;margin:var(--space-8) auto 0;padding:var(--space-6) var(--space-4) 0;border-top:1px solid var(--color-divider)">
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;padding-top:var(--space-4)">
+      <div style="max-width:500px">
+        <h4 style="font-size:18px;margin-bottom:var(--space-2)">Why this exists</h4>
+        <p class="text-muted" style="font-size:14px">This is a small, community-run directory – not a business, and nothing is sold here. It started when a family new to Southend asked where to find their people, and neighbours answered with dozens of warm suggestions. If a club here helped you feel at home, pass it on.</p>
+      </div>
+      <div>
+        <h4 style="font-size:18px;margin-bottom:var(--space-2)">Get in touch</h4>
+        <p class="text-muted" style="font-size:14px">Corrections, additions or hellos welcome – get in touch <a href="mailto:j03qvj2nr@mozmail.com">here</a>.</p>
+      </div>
+    </div>
+    <p class="text-muted" style="font-size:12px;padding:var(--space-4) 0">Listings are extracted from Facebook, the internet or from submissions. Please check current details with each group before you go.<br />Set up by James.</p>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:940},&quot;minCardWidth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:260,&quot;min&quot;:200,&quot;max&quot;:360,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Featured&quot;,&quot;options&quot;:[&quot;Featured&quot;,&quot;A–Z&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showSuggestSection&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
+class Component extends DCLogic {
+  state = { q: '', cat: 'All', age: 'All', cost: 'All', area: 'All' };
+
+  clubs = [
+    { name: 'SMILE Walking Group', desc: 'A friendly walking group bringing people together \u2013 free walks plus sociable extras like fish-and-chip evenings and sunrise walks at Hadleigh Castle.', cat: 'Sport & Active', ages: ['60+'], area: 'Benfleet / Hadleigh', cost: 'Free', day: 'Various days', search: 'SMILE Walk Southend' },
+    { name: 'In Motion Club \u2013 Southend', desc: 'A friendly local walking group getting people out and moving together around Shoeburyness and the seafront.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Shoeburyness', cost: 'Free', day: 'Various days', link: 'https://www.facebook.com/profile.php?id=61574898165650' },
+    { name: 'Southend parkrun', desc: 'A free, friendly weekly 5k at Gunners Park \u2013 run, jog, walk or volunteer. Everyone welcome, whatever your pace.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Shoeburyness', cost: 'Free', day: 'Saturdays 9am', link: 'https://www.parkrun.org.uk/southend/' },
+    { name: 'South East Essex Ramblers', desc: 'A friendly walking group with a varied programme of weekend and mid-week walks around Southend \u2013 from gentle 5-milers to longer treks. Non-members welcome to try.', cat: 'Sport & Active', ages: ['18-35','35-60','60+'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://southeastessexramblers.org.uk/' },
+    { name: 'Get Up Get Out Get Social Essex', desc: 'A sociable Meetup group for the over-35s \u2013 relaxed get-togethers and outings to make new friends across Essex.', cat: 'Social & Friendship', ages: ['35-60','60+'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/get-up-get-out-get-social-essex/?recSource=chapter-search&recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&eventOrigin=find_page' },
+    { name: 'South East Essex Social Group', desc: 'A Meetup community organising regular socials and activities for adults around south-east Essex.', cat: 'Social & Friendship', ages: ['18-35','35-60','60+'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/south-east-essex-social-group/?recSource=chapter-search&recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&eventOrigin=find_page' },
+    { name: 'Southend Family Centres', desc: 'Free family sessions right across Southend, including summer-holiday groups for little ones and their parents. Friendly staff and families.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', search: 'Southend Family Centres' },
+    { name: 'Essex & Suffolk Friends', desc: 'A big, inclusive friendship group with thousands of members and regular Southend-based meet-ups and socials.', cat: 'Social & Friendship', ages: ['18-35','35-60','60+'], area: 'Southend Central', cost: 'Free', day: 'Various days', search: 'Essex and Suffolk Friends' },
+    { name: 'Leap Pathways \u2013 The Hive', desc: 'Relaxed, low-pressure free-flow sessions for all ages on Wednesdays and Fridays \u2013 designed to be gentle on anxiety.', cat: 'Support groups', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Wed & Fri', charity: true, link: 'https://www.leappathways.org.uk/' },
+    { name: 'Cake Club Community', desc: 'Warm daytime groups for parents, with slings and feeding support \u2013 a gentle place to meet other families.', cat: 'Support groups', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'School daytimes', search: 'Cake Club Community Southend slings' },
+    { name: 'Mums Together', desc: 'Sociable meet-ups for mums \u2013 think picnics in Priory Park with blankets and games. Bring the family and say hello.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', search: 'Mums Together Southend' },
+    { name: 'Gals Mingal', desc: 'A friendly women\u2019s group for making real local friendships \u2013 for you, and a social life for the whole family.', cat: 'Social & Friendship', ages: ['18-35','35-60','60+'], area: 'Southend Central', cost: 'Free', day: 'Various days', search: 'Gals Mingal Southend' },
+    { name: 'Victoria Centre Kids\u2019 Club', desc: 'A free kids\u2019 club every Thursday through August, 11am\u20133pm \u2013 and grown-ups are welcome to join the fun.', cat: 'Kids & Family', ages: ['0-18'], area: 'Southend Central', cost: 'Free', day: 'Thursdays', search: 'Victoria Shopping Centre Southend kids club' },
+    { name: 'Project Southchurch', desc: 'Community events for all ages across the Southchurch area.', cat: 'Days out / Free things', ages: ['0-18','35-60','60+'], area: 'Southchurch', cost: 'Free', day: 'Various days', link: 'https://www.projectsouthchurch.org.uk/events' },
+    { name: 'Mum\u2019s Guide to Southend', desc: 'A local directory of what\u2019s on \u2013 events, activities, holiday clubs and family support, with a big summer guide.', cat: 'Days out / Free things', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.mumsguideto.co.uk/southend/' },
+    { name: 'Making Waves', desc: 'A supportive group for neurodiverse people and their families, meeting at St Cedd\u2019s Church.', cat: 'Support groups', ages: ['0-18','18-35','35-60','60+'], area: 'Westcliff-on-Sea', cost: 'Free', day: 'Fridays', charity: true, search: 'Making Waves St Cedds Southend' },
+    { name: 'Trinity Family Club', desc: 'A lovely, friendly family club on Tuesday afternoons where adults stay with their children.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Westcliff-on-Sea', cost: 'Free', day: 'Tuesdays', link: 'https://www.trinityfamilycentre.org/' },
+    { name: 'Southend Techmeet', desc: 'A friendly meet-up for anyone interested in tech, design and digital \u2013 talks and socials, no experience needed.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/southendtechmeet/?recSource=chapter-search&recId=b98e0398-b439-49bc-aa54-cd3ed13902c8&searchId=c28939e0-6cec-4972-a8dd-672995fc7553&eventOrigin=find_page' },
+    { name: 'Southend 30/40s Women\u2019s Social', desc: 'A welcoming Meetup group for women in their 30s and 40s \u2013 coffees, meals and nights out to build local friendships.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/find/?keywords=Southend%20Women%20Social' },
+    { name: 'Legoclub Leigh', desc: 'A warm, all-ages community group \u2013 Lego, Duplo, Megablocks and crafts, with parents and carers staying throughout. Run on donations.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Leigh-on-Sea', cost: 'Donation', day: 'Various days', search: 'Legoclub Leigh' },
+    { name: 'Ferndale \u201cEveryone is Welcome\u201d Club', desc: 'A Tuesday-morning drop-in at Ferndale Baptist Church for all ages, with a small \u00a31.50 per-family donation.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Donation', day: 'Tuesdays', search: 'Ferndale Baptist Church Southend' },
+    { name: 'Ambleside Social Club', desc: 'Family-friendly social club with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southchurch', cost: 'Paid', day: 'Various days', search: 'Ambleside Social Club Southend' },
+    { name: 'The Hang Out Venue', desc: 'A relaxed family stay-and-play for ages 0\u201318 \u2013 activities for the children while parents unwind with a cup of tea. Opposite Sainsbury\u2019s in Southend.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'The Hang Out Venue Southend' },
+    { name: 'Grange Celtic Supporters Club', desc: 'A sociable sports supporters\u2019 club for adults, with children welcome too \u2013 a warm spot if you enjoy sport.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Grange Celtic Supporters Club Southend' },
+    { name: 'Ekco Social & Sports Club', desc: 'A community sports and social club with jazz nights, live sport and a new outdoor play area for the little ones.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Ekco Social Sports Club Southend' },
+    { name: 'Centre Caf\u00e9 \u2013 Belle Vue', desc: 'A friendly community caf\u00e9 at Belle Vue Baptist Church, with picnics and get-togethers in local parks.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://www.bvbc.org.uk/centre-cafe/' },
+    { name: 'Southend Wheelers Cycling Club', desc: 'A traditional racing and leisure cycling club since 1923, welcoming all ages from 12+ \u2013 colour-coded Sunday rides to suit every speed, finishing with cake.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Sundays', link: 'https://www.southendwheelers.org/' },
+    { name: 'City of Southend-on-Sea Athletic Club', desc: 'Athletics club founded in 1905 at Garon Park, with a Junior Academy for younger children and coached training for all abilities.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Tue, Thu & Sun', link: 'https://southendac.co.uk/' },
+    { name: 'Prittlewell Bowls & Croquet Club', desc: 'A welcoming club in Priory Park offering lawn bowls and, newly for 2025, croquet \u2013 social and competitive games with free coaching and a licensed bar.', cat: 'Sport & Active', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Mon & Thu', link: 'https://www.prittlewellbowls.club/' },
+    { name: 'Southend Rugby Club (Saxons)', desc: 'A community rugby club since 1870 with teams for every age and ability \u2013 minis and juniors, women\u2019s, seniors and vets, plus non-contact touch rugby.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://www.southendrugby.com/' },
+    { name: 'Southend Manor FC', desc: 'A long-running community football club playing at Southchurch Park, with a friendly local following.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60'], area: 'Southchurch', cost: 'Paid', day: 'Various days', link: 'https://www.southendmanorfc.co.uk/' },
+    { name: 'Southend Walking Football Club', desc: 'A gentler, low-impact take on football aimed at older adults \u2013 stay active, have fun and meet people at a relaxed pace.', cat: 'Sport & Active', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Southend Walking Football Club' },
+    { name: 'Southend-on-Sea u3a', desc: 'A lifelong-learning co-operative for older people no longer in full-time work \u2013 dozens of interest groups from walking and knit-and-natter to canasta, run by members for members.', cat: 'Social & Friendship', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://southend-on-sea.u3asite.uk/' }
+  ];
+
+  chipStyle(active) {
+    const base = 'display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-size:13px;line-height:1;cursor:pointer;font-family:var(--font-body);white-space:nowrap;transition:background .12s,color .12s;';
+    return base + (active
+      ? 'background:var(--color-accent);color:var(--color-bg);border:1px solid var(--color-accent);'
+      : 'background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-divider);');
+  }
+
+  mkChips(key, opts) {
+    const cur = this.state[key];
+    return opts.map(o => {
+      const value = typeof o === 'string' ? o : o.value;
+      const label = typeof o === 'string' ? o : o.label;
+      return { label, style: this.chipStyle(cur === value), onClick: () => this.setState({ [key]: value }) };
+    });
+  }
+
+  ageLabel(a) {
+    const f = a.filter(x => x !== '18-35');
+    if (f.length >= 3) return 'All ages';
+    const m = { '0-18': 'Under 18s', '35-60': '35\u201360', '60+': '60+' };
+    return f.map(x => m[x]).join(', ');
+  }
+
+  costTag(cost) {
+    if (cost === 'Free') return 'tag tag-accent-2';
+    if (cost === 'Donation') return 'tag tag-neutral';
+    return 'tag tag-accent';
+  }
+
+  renderVals() {
+    const { q, cat, age, cost, area } = this.state;
+    const ql = q.trim().toLowerCase();
+
+    let filtered = this.clubs.filter(c =>
+      (cat === 'All' || c.cat === cat) &&
+      (age === 'All' || c.ages.includes(age)) &&
+      (cost === 'All' || c.cost === cost) &&
+      (area === 'All' || c.area === area) &&
+      (!ql || (c.name + ' ' + c.desc).toLowerCase().includes(ql))
+    );
+
+    if ((this.props.sortBy || 'Featured') === 'A\u2013Z') {
+      filtered = filtered.slice().sort((a, b) => a.name.localeCompare(b.name));
+    }
+    const costRank = { Free: 0, Donation: 1, Paid: 2 };
+    filtered = filtered.map((c, i) => [c, i]).sort((a, b) => (costRank[a[0].cost] - costRank[b[0].cost]) || (a[1] - b[1])).map(x => x[0]);
+
+    const cards = filtered.map(c => ({
+      name: c.name,
+      desc: c.desc,
+      cat: c.cat,
+      cost: c.cost,
+      costTag: this.costTag(c.cost),
+      charity: !!c.charity,
+      area: c.area,
+      day: c.day,
+      ageLabel: this.ageLabel(c.ages),
+      join: c.link || ('https://www.facebook.com/search/top?q=' + encodeURIComponent(c.search)),
+      joinLabel: c.link ? 'Visit website' : 'Find on Facebook'
+    }));
+
+    return {
+      catChips: this.mkChips('cat', ['All', 'Kids & Family', 'Social & Friendship', 'Sport & Active', 'Support groups', 'Days out / Free things']),
+      ageChips: this.mkChips('age', [
+        { label: 'All ages', value: 'All' },
+        { label: 'Under 18s', value: '0-18' },
+        { label: '35\u201360', value: '35-60' },
+        { label: '60+', value: '60+' }
+      ]),
+      costChips: this.mkChips('cost', ['All', 'Free', 'Donation', 'Paid']),
+      areaChips: this.mkChips('area', ['All', 'Southend Central', 'Leigh-on-Sea', 'Westcliff-on-Sea', 'Thorpe Bay', 'Shoeburyness', 'Southchurch', 'Benfleet / Hadleigh']),
+      cards,
+      count: filtered.length,
+      total: this.clubs.length,
+      hasResults: filtered.length > 0,
+      noResults: filtered.length === 0,
+      q,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      clearAll: () => this.setState({ q: '', cat: 'All', age: 'All', cost: 'All', area: 'All' }),
+      anyFilter: !(cat === 'All' && age === 'All' && cost === 'All' && area === 'All' && !ql),
+      minW: this.props.minCardWidth || 260,
+      showSuggest: this.props.showSuggestSection !== false
+    };
+  }
+}
+</script>
+</body>
+</html>
