@@ -230,7 +230,8 @@ class Component extends DCLogic {
     { name: 'Southend Rugby Club (Saxons)', desc: 'A community rugby club since 1870 with teams for every age and ability \u2013 minis and juniors, women\u2019s, seniors and vets, plus non-contact touch rugby.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://www.southendrugby.com/' },
     { name: 'Southend Manor FC', desc: 'A long-running community football club playing at Southchurch Park, with a friendly local following.', cat: 'Sport & Active', ages: ['0-18','18-35','35-60'], area: 'Southchurch', cost: 'Paid', day: 'Various days', link: 'https://www.southendmanorfc.co.uk/' },
     { name: 'Southend Walking Football Club', desc: 'A gentler, low-impact take on football aimed at older adults \u2013 stay active, have fun and meet people at a relaxed pace.', cat: 'Sport & Active', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Southend Walking Football Club' },
-    { name: 'Southend-on-Sea u3a', desc: 'A lifelong-learning co-operative for older people no longer in full-time work \u2013 dozens of interest groups from walking and knit-and-natter to canasta, run by members for members.', cat: 'Social & Friendship', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://southend-on-sea.u3asite.uk/' }
+    { name: 'Southend-on-Sea u3a', desc: 'A lifelong-learning co-operative for older people no longer in full-time work \u2013 dozens of interest groups from walking and knit-and-natter to canasta, run by members for members.', cat: 'Social & Friendship', ages: ['60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://southend-on-sea.u3asite.uk/' },
+    { name: 'Southend Vox', desc: 'A fun, sociable community choir run entirely by volunteers, open to all genders 18 and over. Sings an eclectic mix of pop, show songs, spirituals and contemporary pieces.', cat: 'Social & Friendship', ages: ['18-35','35-60','60+'], area: 'Eastwood', cost: '', day: 'Various days', link: 'https://www.southendvox.com' }
   ];
 
   chipStyle(active) {
@@ -303,7 +304,7 @@ class Component extends DCLogic {
         { label: '60+', value: '60+' }
       ]),
       costChips: this.mkChips('cost', ['All', 'Free', 'Donation', 'Paid']),
-      areaChips: this.mkChips('area', ['All', 'Southend Central', 'Leigh-on-Sea', 'Westcliff-on-Sea', 'Thorpe Bay', 'Shoeburyness', 'Southchurch', 'Benfleet / Hadleigh']),
+      areaChips: this.mkChips('area', ['All', 'Southend Central', 'Leigh-on-Sea', 'Westcliff-on-Sea', 'Thorpe Bay', 'Shoeburyness', 'Southchurch', 'Benfleet / Hadleigh', 'Eastwood']),
       cards,
       count: filtered.length,
       total: this.clubs.length,
