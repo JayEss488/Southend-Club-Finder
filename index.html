@@ -12,7 +12,9 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Southend Club &amp; Group Finder</title>
+<title>Southend Social Clubs &amp; Community Groups | Southend Club Finder</title>
+<meta name="description" content="A free directory of social clubs, community groups and activities in Southend-on-Sea – for kids, families and adults. Updated regularly, all local.">
+<link rel="canonical" href="https://southend-club-finder.netlify.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="./support.js"></script>
 </head>
@@ -55,8 +57,8 @@
     <div style="position:absolute;top:-40px;right:-30px;width:280px;height:280px;border-radius:50%;background:var(--color-accent-200);opacity:.5;filter:blur(2px);pointer-events:none"></div>
     <div style="position:absolute;top:120px;right:180px;width:120px;height:120px;border-radius:50%;background:var(--color-accent-2-200);opacity:.55;pointer-events:none"></div>
     <div style="position:relative;max-width:640px">
-      <h1 style="font-size:52px;margin:0 0 var(--space-3);line-height:1.05">Find clubs and groups near you.</h1>
-      <p style="font-size:19px;max-width:560px">Looking to try something new? Find a group here – for kids, families, and grown-ups looking to meet people.</p>
+      <h1 style="font-size:52px;margin:0 0 var(--space-3);line-height:1.05">Southend social clubs and community groups, in one place.</h1>
+      <p style="font-size:19px;max-width:560px">Looking to try something new? Find a local club or group here – for kids, families, and grown-ups looking to meet people in Southend-on-Sea.</p>
     </div>
   </header>
 
@@ -215,11 +217,12 @@ class Component extends DCLogic {
     { name: 'Mum\u2019s Guide to Southend', desc: 'A local directory of what\u2019s on \u2013 events, activities, holiday clubs and family support, with a big summer guide.', cat: 'Days out / Free things', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.mumsguideto.co.uk/southend/' },
     { name: 'Making Waves', desc: 'A supportive group for neurodiverse people and their families, meeting at St Cedd\u2019s Church.', cat: 'Support groups', ages: ['0-18','18-35','35-60','60+'], area: 'Westcliff-on-Sea', cost: 'Free', day: 'Fridays', charity: true, search: 'Making Waves St Cedds Southend' },
     { name: 'Trinity Family Club', desc: 'A lovely, friendly family club on Tuesday afternoons where adults stay with their children.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Westcliff-on-Sea', cost: 'Free', day: 'Tuesdays', link: 'https://www.trinityfamilycentre.org/' },
-    { name: 'Southend Techmeet', desc: 'A friendly meet-up for anyone interested in tech, design and digital \u2013 talks and socials, no experience needed.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/southendtechmeet/?recSource=chapter-search&recId=b98e0398-b439-49bc-aa54-cd3ed13902c8&searchId=c28939e0-6cec-4972-a8dd-672995fc7553&eventOrigin=find_page' },
+    { name: 'Southend Tech', desc: 'A friendly community of IT pros, businesses and tech enthusiasts \u2013 monthly meetup (3rd Thursday) at The Board Game Hut covering software, AI, Raspberry Pi, robotics and more, plus hackathons and coding workshops. Over 18s.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: '3rd Thursday monthly', link: 'https://www.southendtech.co.uk/events/' },
     { name: 'Southend 30/40s Women\u2019s Social', desc: 'A welcoming Meetup group for women in their 30s and 40s \u2013 coffees, meals and nights out to build local friendships.', cat: 'Social & Friendship', ages: ['18-35','35-60'], area: 'Southend Central', cost: 'Free', day: 'Various days', link: 'https://www.meetup.com/find/?keywords=Southend%20Women%20Social' },
     { name: 'Legoclub Leigh', desc: 'A warm, all-ages community group \u2013 Lego, Duplo, Megablocks and crafts, with parents and carers staying throughout. Run on donations.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Leigh-on-Sea', cost: 'Donation', day: 'Various days', search: 'Legoclub Leigh' },
     { name: 'Ferndale \u201cEveryone is Welcome\u201d Club', desc: 'A Tuesday-morning drop-in at Ferndale Baptist Church for all ages, with a small \u00a31.50 per-family donation.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Donation', day: 'Tuesdays', search: 'Ferndale Baptist Church Southend' },
-    { name: 'Ambleside Social Club', desc: 'Family-friendly social club with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southchurch', cost: 'Paid', day: 'Various days', search: 'Ambleside Social Club Southend' },
+    { name: 'Ambleside Social Club', desc: 'Family-friendly social club on Ambleside Drive with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southchurch', cost: 'Paid', day: 'Various days', link: 'https://www.facebook.com/amblesidesocialclubsouthend/' },
+    { name: 'Naval and Military Club', desc: 'A historic social club on Royal Terrace overlooking the estuary – three bars, live music, quiz nights, karaoke and a function room, steeped in character since 1920. Open to all, family friendly.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', link: 'https://www.nandmclub.co.uk/' },
     { name: 'The Hang Out Venue', desc: 'A relaxed family stay-and-play for ages 0\u201318 \u2013 activities for the children while parents unwind with a cup of tea. Opposite Sainsbury\u2019s in Southend.', cat: 'Kids & Family', ages: ['0-18','18-35','35-60'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'The Hang Out Venue Southend' },
     { name: 'Grange Celtic Supporters Club', desc: 'A sociable sports supporters\u2019 club for adults, with children welcome too \u2013 a warm spot if you enjoy sport.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Grange Celtic Supporters Club Southend' },
     { name: 'Ekco Social & Sports Club', desc: 'A community sports and social club with jazz nights, live sport and a new outdoor play area for the little ones.', cat: 'Social & Friendship', ages: ['0-18','18-35','35-60','60+'], area: 'Southend Central', cost: 'Paid', day: 'Various days', search: 'Ekco Social Sports Club Southend' },
