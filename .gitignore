@@ -1,0 +1,18 @@
+# Secrets - never commit these. Your Gemini key lives here for local testing
+# only; on the live site it comes from Netlify environment variables.
+.env
+.env.*
+env
+env.*
+!.env.example
+
+# Netlify CLI
+.netlify/
+
+# Node
+node_modules/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

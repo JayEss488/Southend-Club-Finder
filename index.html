@@ -35,6 +35,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="geo.region" content="GB-SOS">
 <meta name="geo.placename" content="Southend-on-Sea">
+<script src="/ai-search.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -826,16 +827,22 @@
     <a href="#suggest">Suggest a club</a>
   </nav>
 
-  <header style="position:relative;max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
+  <header style="position:relative;max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-3)">
     <div style="position:absolute;top:-40px;right:-30px;width:280px;height:280px;border-radius:50%;background:var(--color-accent-200);opacity:.5;filter:blur(2px);pointer-events:none"></div>
     <div style="position:absolute;top:120px;right:180px;width:120px;height:120px;border-radius:50%;background:var(--color-accent-2-200);opacity:.55;pointer-events:none"></div>
     <div style="position:relative;max-width:640px">
-      <h1 style="font-size:52px;margin:0 0 var(--space-3);line-height:1.05">Southend social clubs and community groups, in one place.</h1>
-      <p style="font-size:19px;max-width:560px">Looking to try something new? Find a local club or group here – for kids, families, and grown-ups looking to meet people in Southend-on-Sea.</p>
+      <h1 style="font-size:52px;margin:0;line-height:1.05">Southend social clubs and community groups, in one place.</h1>
     </div>
   </header>
 
-<!-- BUILD:CATNAV -->
+<!-- BUILD:AISEARCH -->
+  <section style="max-width:1160px;margin:0 auto var(--space-4);padding:0 var(--space-4)">
+    <div id="scf-ai" data-scf-ai style="background:var(--color-accent-100);border:1px solid var(--color-accent-200);border-radius:var(--radius-lg);padding:var(--space-4)"></div>
+    <noscript><p class="text-muted" style="font-size:14px">Smart search needs JavaScript &ndash; use the filters below, or the full A&ndash;Z list at the bottom of the page.</p></noscript>
+  </section>
+<!-- /BUILD:AISEARCH -->
+
+  <!-- BUILD:CATNAV -->
   <section style="max-width:1160px;margin:0 auto var(--space-4);padding:0 var(--space-4)">
     <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);display:block;margin-bottom:8px">Browse by category</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="clubs/kids-and-family/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Kids &amp; Family</a><a href="clubs/social-and-friendship/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Social &amp; Friendship</a><a href="clubs/sport-and-active/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Sport &amp; Active</a><a href="clubs/support-groups/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Support groups</a><a href="clubs/days-out-and-free-things/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Days out / Free things</a></div>
@@ -961,7 +968,7 @@
 
 <!-- BUILD:STATIC -->
   <section id="all-clubs" style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
-    <h2 style="font-size:28px;margin:0 0 var(--space-2)">Every club in Southend, A&ndash;Z</h2>
+    <h2 style="font-size:28px;margin:0 0 var(--space-2)">Every club I found, A&ndash;Z</h2>
     <p class="text-muted" style="font-size:14px;max-width:660px">The full list, in case the filters above aren't what you need. Browse by category: <a href="clubs/kids-and-family/">Kids &amp; Family</a> &middot; <a href="clubs/social-and-friendship/">Social &amp; Friendship</a> &middot; <a href="clubs/sport-and-active/">Sport &amp; Active</a> &middot; <a href="clubs/support-groups/">Support groups</a> &middot; <a href="clubs/days-out-and-free-things/">Days out / Free things</a>.</p>
     <ul style="list-style:none;padding:0;margin:var(--space-4) 0 0;columns:2;column-gap:var(--space-6);max-width:100%">
       <li style="margin-bottom:var(--space-3)"><a href="https://www.facebook.com/amblesidesocialclubsouthend/" target="_blank" rel="noopener"><strong>Ambleside Social Club</strong></a> <span class="text-muted" style="font-size:13px">&ndash; Social &amp; Friendship &middot; Southchurch &middot; All ages &middot; Paid &middot; Various days</span><br><span style="font-size:14px">Family-friendly social club on Ambleside Drive with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.</span></li>

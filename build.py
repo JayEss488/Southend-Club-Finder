@@ -44,15 +44,7 @@ CATEGORIES = [
         "desc": "Family clubs, stay-and-play sessions and children’s groups across "
                 "Southend-on-Sea, Leigh, Westcliff and Shoeburyness. Mostly free or "
                 "donation-based, updated regularly.",
-        "intro": "If you’ve just moved to Southend, or you’re home with a small "
-                 "person and the days feel long, these are the groups local parents "
-                 "point each other towards. Most are stay-and-play, which means you "
-                 "stay with your child rather than dropping them off - so they double "
-                 "as a way for grown-ups to meet people too. Several run right through "
-                 "the school holidays. A good number are free or ask only for a small "
-                 "donation, and none of them mind if you turn up not knowing anybody. "
-                 "Sessions change with the terms, so it’s always worth a quick message "
-                 "before you set out.",
+        "intro": "Stay-and-play sessions and children’s groups where you stay with your child rather than dropping them off – so they work for meeting other parents too. Most are free or ask only a small donation, and several run right through the school holidays.",
     },
     {
         "cat": "Social & Friendship",
@@ -62,14 +54,7 @@ CATEGORIES = [
         "desc": "Social clubs, meet-up groups and friendship circles for adults in "
                 "Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs "
                 "and community clubs.",
-        "intro": "Making friends as an adult is a strange, awkward business, and it "
-                 "doesn’t get easier by waiting. The groups below exist precisely "
-                 "because other people found it hard too. Some are long-standing "
-                 "members’ clubs with a bar and a quiz night; others are informal "
-                 "Meetup groups where a dozen people get a coffee and see who turns up. "
-                 "There are options aimed at women, at the over-60s, at people who work "
-                 "in tech, and at anyone who simply wants a reason to leave the house on "
-                 "a Tuesday. Turning up alone the first time is completely normal here.",
+        "intro": "Making friends as an adult is awkward, and these groups exist because other people found it hard too. Some are long-standing members’ clubs with a bar and a quiz night; others are informal meet-ups where a dozen people get a coffee and see who turns up.",
     },
     {
         "cat": "Sport & Active",
@@ -79,14 +64,7 @@ CATEGORIES = [
         "desc": "Running, walking, cycling, rugby, football, athletics and bowls clubs "
                 "in Southend-on-Sea. Free parkruns and rambling groups through to "
                 "established local clubs.",
-        "intro": "You do not need to be sporty to use this list. It runs from free "
-                 "weekly walks and a Saturday-morning parkrun at Gunners Park - where "
-                 "walking the whole thing is entirely normal - up to clubs that have "
-                 "been racing since the 1920s. Several deliberately group people by "
-                 "pace so nobody gets left behind, and a few are built around lower-"
-                 "impact activity for older adults, like walking football and lawn "
-                 "bowls. Most will let you come along and try a session before you "
-                 "commit to anything.",
+        "intro": "You don’t need to be sporty to use this list – it runs from free weekly walks and a Saturday parkrun where walking the whole thing is entirely normal, up to clubs that have been racing since the 1920s. Most will let you try a session before you commit to anything.",
     },
     {
         "cat": "Support groups",
@@ -96,14 +74,7 @@ CATEGORIES = [
         "desc": "Free and charity-run support groups in Southend-on-Sea for parents, "
                 "neurodiverse people and families, and anyone who finds busy spaces "
                 "difficult.",
-        "intro": "These are gentler spaces, run mostly by charities and volunteers. "
-                 "Some are for parents in the early months, with feeding and sling "
-                 "support alongside a cup of tea. Others are for neurodiverse people "
-                 "and their families, or are designed to be low-pressure and free-flow "
-                 "so that anxiety doesn’t make attending impossible. Nobody here will "
-                 "ask you to explain yourself, and you can leave whenever you need to. "
-                 "If you are in crisis rather than looking for a group, please contact "
-                 "your GP or NHS 111 - this directory isn’t a substitute for that.",
+        "intro": "Gentler spaces, run mostly by charities and volunteers – for parents in the early months, for neurodiverse people and their families, and for anyone who finds busy rooms difficult. If you’re in crisis rather than looking for a group, please contact your GP or NHS 111.",
     },
     {
         "cat": "Days out / Free things",
@@ -112,13 +83,7 @@ CATEGORIES = [
         "title": "Free Things to Do in Southend-on-Sea | Days Out & Community Events",
         "desc": "Free events, community days out and local what’s-on guides for "
                 "Southend-on-Sea - useful for school holidays and rainy weekends.",
-        "intro": "For the weekends and school holidays when the budget has run out but "
-                 "the children haven’t. This section collects community event "
-                 "organisers and local what’s-on guides rather than one-off listings, "
-                 "so it stays useful all year rather than going stale by next month. "
-                 "Between them they cover holiday clubs, seasonal events, and the sort "
-                 "of small neighbourhood things that never make it into the tourist "
-                 "guides.",
+        "intro": "Community event organisers and local what’s-on guides rather than one-off listings, so this stays useful all year instead of going stale by next month. Between them they cover holiday clubs, seasonal events and small neighbourhood things.",
     },
 ]
 
@@ -461,7 +426,7 @@ def static_listing(clubs):
         f'<a href="clubs/{c["slug"]}/">{e(c["cat"])}</a>' for c in CATEGORIES
     )
     return f'''  <section id="all-clubs" style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
-    <h2 style="font-size:28px;margin:0 0 var(--space-2)">Every club in Southend, A&ndash;Z</h2>
+    <h2 style="font-size:28px;margin:0 0 var(--space-2)">Every club I found, A&ndash;Z</h2>
     <p class="text-muted" style="font-size:14px;max-width:660px">The full list, in case the filters above aren't what you need. Browse by category: {cat_links}.</p>
     <ul style="list-style:none;padding:0;margin:var(--space-4) 0 0;columns:2;column-gap:var(--space-6);max-width:100%">
 {chr(10).join(rows)}
@@ -531,11 +496,26 @@ def build_index(clubs):
         "A free directory of social clubs, community groups and activities in "
         "Southend-on-Sea - for kids, families and adults. Updated regularly, all local.",
         SITE + "/",
-    ) + "\n" + ld_block(ld)
+    ) + '\n<script src="/ai-search.js" defer></script>\n' + ld_block(ld)
 
     r = inject(src, "HEAD", head_block)
     if isinstance(r, tuple):
         src = src.replace("</head>", r[1] + "\n</head>", 1)
+    else:
+        src = r
+
+    # 3a. AI search bar, sitting between the hero text and the category nav.
+    # The markup is static; ai-search.js wires up the behaviour after the app
+    # has hydrated, and re-mounts itself if the app re-renders over it.
+    ai_block = '''  <section style="max-width:1160px;margin:0 auto var(--space-4);padding:0 var(--space-4)">
+    <div id="scf-ai" data-scf-ai style="background:var(--color-accent-100);border:1px solid var(--color-accent-200);border-radius:var(--radius-lg);padding:var(--space-4)"></div>
+    <noscript><p class="text-muted" style="font-size:14px">Smart search needs JavaScript &ndash; use the filters below, or the full A&ndash;Z list at the bottom of the page.</p></noscript>
+  </section>'''
+    r = inject(src, "AISEARCH", ai_block)
+    if isinstance(r, tuple):
+        anchor = ("<!-- BUILD:CATNAV -->" if "<!-- BUILD:CATNAV -->" in src
+                  else '  <section style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">')
+        src = src.replace(anchor, r[1] + "\n\n  " + anchor.strip(), 1)
     else:
         src = r
 
