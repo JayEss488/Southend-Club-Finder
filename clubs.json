@@ -1,0 +1,492 @@
+[
+  {
+    "name": "SMILE Walking Group",
+    "desc": "A friendly walking group bringing people together – free walks plus sociable extras like fish-and-chip evenings and sunrise walks at Hadleigh Castle.",
+    "cat": "Sport & Active",
+    "ages": [
+      "60+"
+    ],
+    "area": "Benfleet / Hadleigh",
+    "cost": "Free",
+    "day": "Various days",
+    "search": "SMILE Walk Southend"
+  },
+  {
+    "name": "In Motion Club – Southend",
+    "desc": "A friendly local walking group getting people out and moving together around Shoeburyness and the seafront.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.facebook.com/profile.php?id=61574898165650"
+  },
+  {
+    "name": "Southend parkrun",
+    "desc": "A free, friendly weekly 5k at Gunners Park – run, jog, walk or volunteer. Everyone welcome, whatever your pace.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Free",
+    "day": "Saturdays 9am",
+    "link": "https://www.parkrun.org.uk/southend/"
+  },
+  {
+    "name": "South East Essex Ramblers",
+    "desc": "A friendly walking group with a varied programme of weekend and mid-week walks around Southend – from gentle 5-milers to longer treks. Non-members welcome to try.",
+    "cat": "Sport & Active",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://southeastessexramblers.org.uk/"
+  },
+  {
+    "name": "Get Up Get Out Get Social Essex",
+    "desc": "A sociable Meetup group for the over-35s – relaxed get-togethers and outings to make new friends across Essex.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.meetup.com/get-up-get-out-get-social-essex/?recSource=chapter-search&recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&eventOrigin=find_page"
+  },
+  {
+    "name": "South East Essex Social Group",
+    "desc": "A Meetup community organising regular socials and activities for adults around south-east Essex.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.meetup.com/south-east-essex-social-group/?recSource=chapter-search&recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&eventOrigin=find_page"
+  },
+  {
+    "name": "Southend Family Centres",
+    "desc": "Free family sessions right across Southend, including summer-holiday groups for little ones and their parents. Friendly staff and families.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "search": "Southend Family Centres"
+  },
+  {
+    "name": "Essex & Suffolk Friends",
+    "desc": "A big, inclusive friendship group with thousands of members and regular Southend-based meet-ups and socials.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "search": "Essex and Suffolk Friends"
+  },
+  {
+    "name": "Leap Pathways – The Hive",
+    "desc": "Relaxed, low-pressure free-flow sessions for all ages on Wednesdays and Fridays – designed to be gentle on anxiety.",
+    "cat": "Support groups",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Wed & Fri",
+    "charity": true,
+    "link": "https://www.leappathways.org.uk/"
+  },
+  {
+    "name": "Cake Club Community",
+    "desc": "Warm daytime groups for parents, with slings and feeding support – a gentle place to meet other families.",
+    "cat": "Support groups",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "School daytimes",
+    "search": "Cake Club Community Southend slings"
+  },
+  {
+    "name": "Mums Together",
+    "desc": "Sociable meet-ups for mums – think picnics in Priory Park with blankets and games. Bring the family and say hello.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "search": "Mums Together Southend"
+  },
+  {
+    "name": "Gals Mingal",
+    "desc": "A friendly women’s group for making real local friendships – for you, and a social life for the whole family.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "search": "Gals Mingal Southend"
+  },
+  {
+    "name": "Victoria Centre Kids’ Club",
+    "desc": "A free kids’ club every Thursday through August, 11am–3pm – and grown-ups are welcome to join the fun.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Thursdays",
+    "search": "Victoria Shopping Centre Southend kids club"
+  },
+  {
+    "name": "Project Southchurch",
+    "desc": "Community events for all ages across the Southchurch area.",
+    "cat": "Days out / Free things",
+    "ages": [
+      "0-18",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southchurch",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.projectsouthchurch.org.uk/events"
+  },
+  {
+    "name": "Mum’s Guide to Southend",
+    "desc": "A local directory of what’s on – events, activities, holiday clubs and family support, with a big summer guide.",
+    "cat": "Days out / Free things",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.mumsguideto.co.uk/southend/"
+  },
+  {
+    "name": "Making Waves",
+    "desc": "A supportive group for neurodiverse people and their families, meeting at St Cedd’s Church.",
+    "cat": "Support groups",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "day": "Fridays",
+    "charity": true,
+    "search": "Making Waves St Cedds Southend"
+  },
+  {
+    "name": "Trinity Family Club",
+    "desc": "A lovely, friendly family club on Tuesday afternoons where adults stay with their children.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "day": "Tuesdays",
+    "link": "https://www.trinityfamilycentre.org/"
+  },
+  {
+    "name": "Southend Techmeet",
+    "desc": "A friendly community of IT pros, businesses and tech enthusiasts – monthly meetup (3rd Thursday) at The Board Game Hut covering software, AI, Raspberry Pi, robotics and more, plus hackathons and coding workshops. Over 18s.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "3rd Thursday monthly",
+    "link": "https://www.meetup.com/southendtechmeet/"
+  },
+  {
+    "name": "Southend 30/40s Women’s Social",
+    "desc": "A welcoming Meetup group for women in their 30s and 40s – coffees, meals and nights out to build local friendships.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.meetup.com/find/?keywords=Southend%20Women%20Social"
+  },
+  {
+    "name": "Legoclub Leigh",
+    "desc": "A warm, all-ages community group – Lego, Duplo, Megablocks and crafts, with parents and carers staying throughout. Run on donations.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Donation",
+    "day": "Various days",
+    "search": "Legoclub Leigh"
+  },
+  {
+    "name": "Ferndale “Everyone is Welcome” Club",
+    "desc": "A Tuesday-morning drop-in at Ferndale Baptist Church for all ages, with a small £1.50 per-family donation.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Donation",
+    "day": "Tuesdays",
+    "search": "Ferndale Baptist Church Southend"
+  },
+  {
+    "name": "Ambleside Social Club",
+    "desc": "Family-friendly social club on Ambleside Drive with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southchurch",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.facebook.com/amblesidesocialclubsouthend/"
+  },
+  {
+    "name": "Naval and Military Club",
+    "desc": "A historic social club on Royal Terrace overlooking the estuary – three bars, live music, quiz nights, karaoke and a function room, steeped in character since 1920. Open to all, family friendly.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.nandmclub.co.uk/"
+  },
+  {
+    "name": "The Hang Out Venue",
+    "desc": "A relaxed family stay-and-play for ages 0–18 – activities for the children while parents unwind with a cup of tea. Opposite Sainsbury’s in Southend.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "search": "The Hang Out Venue Southend"
+  },
+  {
+    "name": "Grange Celtic Supporters Club",
+    "desc": "A sociable sports supporters’ club for adults, with children welcome too – a warm spot if you enjoy sport.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "search": "Grange Celtic Supporters Club Southend"
+  },
+  {
+    "name": "Ekco Social & Sports Club",
+    "desc": "A community sports and social club with jazz nights, live sport and a new outdoor play area for the little ones.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "search": "Ekco Social Sports Club Southend"
+  },
+  {
+    "name": "Centre Café – Belle Vue",
+    "desc": "A friendly community café at Belle Vue Baptist Church, with picnics and get-togethers in local parks.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.bvbc.org.uk/centre-cafe/"
+  },
+  {
+    "name": "Southend Wheelers Cycling Club",
+    "desc": "A traditional racing and leisure cycling club since 1923, welcoming all ages from 12+ – colour-coded Sunday rides to suit every speed, finishing with cake.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Sundays",
+    "link": "https://www.southendwheelers.org/"
+  },
+  {
+    "name": "City of Southend-on-Sea Athletic Club",
+    "desc": "Athletics club founded in 1905 at Garon Park, with a Junior Academy for younger children and coached training for all abilities.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Tue, Thu & Sun",
+    "link": "https://southendac.co.uk/"
+  },
+  {
+    "name": "Prittlewell Bowls & Croquet Club",
+    "desc": "A welcoming club in Priory Park offering lawn bowls and, newly for 2025, croquet – social and competitive games with free coaching and a licensed bar.",
+    "cat": "Sport & Active",
+    "ages": [
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Mon & Thu",
+    "link": "https://www.prittlewellbowls.club/"
+  },
+  {
+    "name": "Southend Rugby Club (Saxons)",
+    "desc": "A community rugby club since 1870 with teams for every age and ability – minis and juniors, women’s, seniors and vets, plus non-contact touch rugby.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.southendrugby.com/"
+  },
+  {
+    "name": "Southend Manor FC",
+    "desc": "A long-running community football club playing at Southchurch Park, with a friendly local following.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60"
+    ],
+    "area": "Southchurch",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.southendmanorfc.co.uk/"
+  },
+  {
+    "name": "Southend Walking Football Club",
+    "desc": "A gentler, low-impact take on football aimed at older adults – stay active, have fun and meet people at a relaxed pace.",
+    "cat": "Sport & Active",
+    "ages": [
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "search": "Southend Walking Football Club"
+  },
+  {
+    "name": "Southend-on-Sea u3a",
+    "desc": "A lifelong-learning co-operative for older people no longer in full-time work – dozens of interest groups from walking and knit-and-natter to canasta, run by members for members.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://southend-on-sea.u3asite.uk/"
+  },
+  {
+    "name": "Southend Vox",
+    "desc": "A fun, sociable community choir run entirely by volunteers, open to all genders 18 and over. Sings an eclectic mix of pop, show songs, spirituals and contemporary pieces.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Eastwood",
+    "cost": "",
+    "day": "Various days",
+    "link": "https://www.southendvox.com"
+  }
+]
