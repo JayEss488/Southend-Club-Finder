@@ -12,6 +12,11 @@
 (function () {
   "use strict";
 
+  // Set to true to re-enable the Gemini-backed /api/search call. Left off for
+  // now (slow round-trip, adds little over the local matcher) - keyword
+  // fallback runs directly instead. Flip back to true to restore it.
+  var AI_ENABLED = false;
+
   var API = "/api/search";
   var state = { q: "", status: "idle", results: [], note: "", mode: "" };
   var clubs = null;
@@ -204,7 +209,7 @@
 
     var head = '<p class="text-muted" style="font-size:13px;margin:var(--space-3) 0 var(--space-2)">' +
                (state.mode === "local"
-                 ? "Closest matches (smart search unavailable, so these are keyword matches):"
+                 ? "Here's what looks like a good fit:"
                  : esc(state.note || "Here's what looks like a good fit:")) +
                "</p>";
 
@@ -289,6 +294,15 @@
     render(host);
 
     loadClubs().then(function (list) {
+      if (!AI_ENABLED) {
+        state.mode = "local";
+        state.results = localSearch(q, list);
+        state.note = "";
+        state.status = "done";
+        render(host);
+        return;
+      }
+
       var ctrl = new AbortController();
       var timer = setTimeout(function () { ctrl.abort(); }, 20000);
 
