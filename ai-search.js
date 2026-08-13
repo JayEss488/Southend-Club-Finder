@@ -12,13 +12,28 @@
 (function () {
   "use strict";
 
-  // Set to true to re-enable the Gemini-backed /api/search call. Left off for
-  // now (slow round-trip, adds little over the local matcher) - keyword
-  // fallback runs directly instead. Flip back to true to restore it.
-  var AI_ENABLED = false;
+  // Whether the Gemini-backed /api/search call is used. Off by default (slow
+  // round-trip, and the local matcher handles most queries), but the reader can
+  // switch it on from the search box - worth having now the list is long enough
+  // that keyword matching starts to miss things. The choice is remembered.
+  var AI_DEFAULT = false;
+  var AI_KEY = "scf-ai-mode";
+
+  function aiOn() {
+    try {
+      var v = localStorage.getItem(AI_KEY);
+      if (v === "1") return true;
+      if (v === "0") return false;
+    } catch (e) {}
+    return AI_DEFAULT;
+  }
+
+  function setAi(on) {
+    try { localStorage.setItem(AI_KEY, on ? "1" : "0"); } catch (e) {}
+  }
 
   var API = "/api/search";
-  var state = { q: "", status: "idle", results: [], note: "", mode: "" };
+  var state = { q: "", status: "idle", results: [], note: "", mode: "", fellBack: false };
   var clubs = null;
   var clubsPromise = null;
 
@@ -207,11 +222,14 @@
              "</p>";
     }
 
+    var lead = state.mode === "local"
+      ? (state.fellBack
+          ? "AI search wasn't available just now, so these are keyword matches:"
+          : "Here's what looks like a good fit:")
+      : (state.note || "Here's what looks like a good fit:");
+
     var head = '<p class="text-muted" style="font-size:13px;margin:var(--space-3) 0 var(--space-2)">' +
-               (state.mode === "local"
-                 ? "Here's what looks like a good fit:"
-                 : esc(state.note || "Here's what looks like a good fit:")) +
-               "</p>";
+               esc(lead) + "</p>";
 
     var cards = state.results.map(function (r) {
       var c = byName(r.name);
@@ -231,20 +249,52 @@
     return head + '<ul style="list-style:none;padding:0;margin:0">' + cards + "</ul>";
   }
 
+  function modeBtnHtml() {
+    var on = aiOn();
+    return '<button id="scf-ai-mode" type="button" aria-pressed="' + (on ? "true" : "false") + '" ' +
+      'class="tag" style="cursor:pointer;font-size:13px;padding:6px 13px;border:1px solid ' +
+      (on ? "var(--color-accent);background:var(--color-accent);color:var(--color-bg)"
+          : "var(--color-divider);background:var(--color-bg);color:var(--color-text)") + '">' +
+      (on ? "AI search: on" : "AI search: off") +
+      "</button>";
+  }
+
+  function modeHintHtml() {
+    return aiOn()
+      ? "Your description is read by AI &ndash; slower, but better at roundabout requests."
+      : "Quick keyword matching. Turn on AI search if you'd rather describe it in your own words.";
+  }
+
   function html() {
+    var hasQ = String(state.q || "").length > 0;
     return '' +
       '<label for="scf-ai-q" style="display:block;font-size:15px;font-weight:600;margin-bottom:var(--space-2)">' +
         "Looking to try something new?" +
       "</label>" +
       '<form id="scf-ai-form" style="display:flex;flex-wrap:wrap;gap:8px">' +
-        '<input id="scf-ai-q" class="input" type="text" autocomplete="off" ' +
-          'placeholder="Describe what you&rsquo;re after&hellip;" value="' + esc(state.q) + '" ' +
-          'style="flex:1 1 260px;min-width:0;background:var(--color-bg)">' +
+        '<div style="position:relative;flex:1 1 260px;min-width:0;display:flex">' +
+          '<input id="scf-ai-q" class="input" type="text" autocomplete="off" ' +
+            'placeholder="Describe what you&rsquo;re after&hellip;" value="' + esc(state.q) + '" ' +
+            'style="flex:1;min-width:0;background:var(--color-bg);padding-right:40px">' +
+          '<button id="scf-ai-clear" type="button" aria-label="Clear search" title="Clear search" ' +
+            'style="position:absolute;right:8px;top:50%;transform:translateY(-50%);' +
+            "display:" + (hasQ ? "inline-flex" : "none") + ";align-items:center;justify-content:center;" +
+            'width:24px;height:24px;padding:0;border:0;border-radius:50%;cursor:pointer;' +
+            'background:var(--color-accent-200);color:var(--color-accent-800);line-height:0">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+              'stroke-width="3" stroke-linecap="round" aria-hidden="true">' +
+              '<path d="M6 6l12 12M18 6L6 18"></path></svg>' +
+          "</button>" +
+        "</div>" +
         '<button class="btn btn-primary" type="submit"' +
           (state.status === "loading" ? " disabled" : "") + ">" +
           (state.status === "loading" ? "Searching&hellip;" : "Find clubs") +
         "</button>" +
       "</form>" +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--space-2)">' +
+        modeBtnHtml() +
+        '<span id="scf-ai-hint" class="text-muted" style="font-size:12.5px">' + modeHintHtml() + "</span>" +
+      "</div>" +
       '<div id="scf-ai-out" aria-live="polite">' + resultsHtml() + "</div>";
   }
 
@@ -259,12 +309,45 @@
 
     var form = host.querySelector("#scf-ai-form");
     var input = host.querySelector("#scf-ai-q");
+    var clear = host.querySelector("#scf-ai-clear");
+    var mode = host.querySelector("#scf-ai-mode");
 
-    input.addEventListener("input", function () { state.q = input.value; });
+    function syncClear() {
+      if (clear) clear.style.display = input.value.length ? "inline-flex" : "none";
+    }
+
+    input.addEventListener("input", function () {
+      state.q = input.value;
+      syncClear();
+    });
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       run(input.value, host);
     });
+
+    if (clear) {
+      clear.addEventListener("click", function () {
+        input.value = "";
+        state.q = "";
+        state.status = "idle";
+        state.results = [];
+        state.note = "";
+        state.fellBack = false;
+        syncClear();
+        render(host);
+        input.focus();
+      });
+    }
+
+    if (mode) {
+      mode.addEventListener("click", function () {
+        setAi(!aiOn());
+        state.fellBack = false;
+        mount(host);                              // redraws the pill, hint and box
+        if (state.q) run(state.q, host);          // re-answer the same question
+      });
+    }
 
     if (focus) {
       input.focus();
@@ -291,10 +374,11 @@
     state.status = "loading";
     state.results = [];
     state.note = "";
+    state.fellBack = false;
     render(host);
 
     loadClubs().then(function (list) {
-      if (!AI_ENABLED) {
+      if (!aiOn()) {
         state.mode = "local";
         state.results = localSearch(q, list);
         state.note = "";
@@ -328,6 +412,7 @@
           state.mode = "local";
           state.results = localSearch(q, list);
           state.note = "";
+          state.fellBack = true;
           state.status = "done";
         })
         .then(function () { render(host); });

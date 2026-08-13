@@ -1922,12 +1922,6 @@
   </section>
 <!-- /BUILD:AISEARCH -->
 
-  <!-- BUILD:CATNAV -->
-  <section style="max-width:1160px;margin:0 auto var(--space-4);padding:0 var(--space-4)">
-    <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);display:block;margin-bottom:8px">Browse by category</span>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="clubs/kids-and-family/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Kids &amp; Family</a><a href="clubs/social-and-friendship/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Social &amp; Friendship</a><a href="clubs/sport-and-active/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Sport &amp; Active</a><a href="clubs/support-groups/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Support groups</a><a href="clubs/days-out-and-free-things/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Days out / Free things</a></div>
-  </section>
-<!-- /BUILD:CATNAV -->
 
   <section style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">
     <div class="card elev-sm" style="padding:var(--space-4);gap:var(--space-4)">
@@ -1979,6 +1973,13 @@
 
     </div>
   </section>
+
+  <!-- BUILD:CATNAV -->
+  <section style="max-width:1160px;margin:var(--space-3) auto 0;padding:0 var(--space-4)">
+    <span class="text-muted" style="font-size:12px;display:block;margin-bottom:6px">Or open a category page:</span>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center"><a href="clubs/kids-and-family/" style="font-size:13px">Kids &amp; Family</a> &middot; <a href="clubs/social-and-friendship/" style="font-size:13px">Social &amp; Friendship</a> &middot; <a href="clubs/sport-and-active/" style="font-size:13px">Sport &amp; Active</a> &middot; <a href="clubs/support-groups/" style="font-size:13px">Support groups</a> &middot; <a href="clubs/days-out-and-free-things/" style="font-size:13px">Days out / Free things</a></div>
+  </section>
+<!-- /BUILD:CATNAV -->
 
   <main id="grid" style="max-width:1160px;margin:var(--space-6) auto 0;padding:0 var(--space-4)">
     <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">

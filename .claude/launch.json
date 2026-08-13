@@ -4,8 +4,8 @@
     {
       "name": "static",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8811"],
-      "port": 8811
+      "runtimeArgs": ["-m", "http.server", "8834"],
+      "port": 8834
     }
   ]
 }

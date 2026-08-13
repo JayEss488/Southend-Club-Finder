@@ -247,9 +247,18 @@ def head_meta(title, desc, url, og_type="website"):
 <meta name="geo.placename" content="Southend-on-Sea">'''
 
 
-def category_nav(current_slug=None, depth=0):
-    """Row of links to every category page. depth = folder depth from site root."""
+def category_nav(current_slug=None, depth=0, compact=False):
+    """Row of links to every category page. depth = folder depth from site root.
+
+    compact=True renders it as quiet inline links rather than pills - used on the
+    homepage, where the filter chips above are the primary way to browse."""
     up = "../" * depth
+    if compact:
+        links = " &middot; ".join(
+            f'<a href="{up}clubs/{c["slug"]}/" style="font-size:13px">{e(c["cat"])}</a>'
+            for c in CATEGORIES
+        )
+        return f'<div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">{links}</div>'
     out = []
     for c in CATEGORIES:
         href = f"{up}clubs/{c['slug']}/"
@@ -525,11 +534,13 @@ def build_index(clubs):
     else:
         src = r
 
-    # 3. category navigation, placed just under the hero
-    nav_block = ('  <section style="max-width:1160px;margin:0 auto var(--space-4);padding:0 var(--space-4)">\n'
-                 '    <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;'
-                 'color:var(--color-neutral-700);display:block;margin-bottom:8px">Browse by category</span>\n'
-                 '    ' + category_nav(depth=0) + '\n  </section>')
+    # 3. category navigation. Sits under the filter card rather than the hero -
+    # the chips above already cover browsing, so this is the quieter, crawlable
+    # route through to the per-category pages. Demoted, not removed.
+    nav_block = ('  <section style="max-width:1160px;margin:var(--space-3) auto 0;padding:0 var(--space-4)">\n'
+                 '    <span class="text-muted" style="font-size:12px;display:block;margin-bottom:6px">'
+                 'Or open a category page:</span>\n'
+                 '    ' + category_nav(depth=0, compact=True) + '\n  </section>')
     r = inject(src, "CATNAV", nav_block)
     if isinstance(r, tuple):
         src = src.replace('  <section style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">',
