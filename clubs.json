@@ -277,8 +277,8 @@
     "search": "Legoclub Leigh"
   },
   {
-    "name": "Ferndale “Everyone is Welcome” Club",
-    "desc": "A Tuesday-morning drop-in at Ferndale Baptist Church for all ages, with a small £1.50 per-family donation.",
+    "name": "Open Arms Tots – Ferndale Baptist Church",
+    "desc": "A Tuesday-morning stay-and-play at Ferndale Baptist Church for little ones and their grown-ups, with a warm space and a cuppa alongside. Small donation suggested.",
     "cat": "Kids & Family",
     "ages": [
       "0-18",
@@ -288,8 +288,8 @@
     ],
     "area": "Southend Central",
     "cost": "Donation",
-    "day": "Tuesdays",
-    "search": "Ferndale Baptist Church Southend"
+    "day": "Tuesdays, 9.30–11.30am",
+    "link": "https://www.ferndalebaptist.co.uk"
   },
   {
     "name": "Ambleside Social Club",
@@ -488,5 +488,729 @@
     "cost": "",
     "day": "Various days",
     "link": "https://www.southendvox.com"
+  },
+  {
+    "name": "Step Out Essex",
+    "desc": "A social group for neurodivergent and socially anxious young adults in their 18s to 30s – low-pressure meet-ups to build confidence and make friends.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://stepoutessex.com/"
+  },
+  {
+    "name": "Social on Sea",
+    "desc": "A non-profit running social events for 13–25s with autism, Asperger’s or social and mental-health difficulties, plus a Social on Sea Plus strand for 18–30s. Events are booked in advance.",
+    "cat": "Support groups",
+    "ages": [
+      "0-18",
+      "18-35"
+    ],
+    "area": "Southend Central",
+    "day": "Various days",
+    "link": "https://www.facebook.com/socialonsea/",
+    "charity": true
+  },
+  {
+    "name": "Westcliff-on-Sea Women’s Institute",
+    "desc": "The WI as it actually is – hoteliers, teachers, mums and retirees who meet for talks, outings and a good natter. Now at Pebbles Café in The Haven Community Hub.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Paid",
+    "day": "2nd Thursday, 8pm",
+    "link": "https://westcliffwi.co.uk/"
+  },
+  {
+    "name": "W4W (Women for Women) Essex",
+    "desc": "A social group for women who love women across Essex – meals out, pool, beach days, film nights and coffee. Over 18s, whoever you are.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Various days",
+    "link": "https://www.w4wessex.co.uk/"
+  },
+  {
+    "name": "Southend Irish Association",
+    "desc": "Nearly 50 years of Irish community in Southend – Craic agus Ceol music sessions on the last Friday of the month at the back bar of The Plough. All welcome.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Last Friday monthly",
+    "link": "https://www.facebook.com/Irishsouthend/"
+  },
+  {
+    "name": "International German Club",
+    "desc": "A relaxed club for German speakers of any nationality – monthly club nights with talks, a raffle and a quiz, plus weekly Friday-afternoon chats on Zoom.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Benfleet / Hadleigh",
+    "day": "1st Friday monthly",
+    "link": "https://southendgermanclub.wordpress.com/"
+  },
+  {
+    "name": "Southend UFO & Paranormal Group",
+    "desc": "Regular meetings for anyone curious about UFO sightings and the unexplained across south Essex. Sceptics as welcome as believers.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Regular meetings",
+    "link": "https://essexufo.group/"
+  },
+  {
+    "name": "Southend Chess Club",
+    "desc": "A large, friendly club with players of every standard – Mondays at Ambleside Social Club and Fridays at Thorpe Bay Bridge Club. Turn up and play a game or two.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southchurch",
+    "cost": "Paid",
+    "day": "Mon & Fri, 7.30pm",
+    "link": "https://www.southendchessclub.co.uk/"
+  },
+  {
+    "name": "Essex Society for Family History – SE Essex",
+    "desc": "A genealogy group for anyone tracing an Essex family tree, with monthly meetings in Southend and a big archive of local records to dig into.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Paid",
+    "day": "Monthly",
+    "link": "https://www.esfh.org.uk/"
+  },
+  {
+    "name": "AGES AHA – Archaeology Group",
+    "desc": "Monthly evening talks on archaeology and local history at Hadleigh United Reformed Church – no background needed, visitors welcome.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Benfleet / Hadleigh",
+    "day": "Last Tuesday, 7.30pm",
+    "link": "http://ages-aha.co.uk/"
+  },
+  {
+    "name": "Leigh Caledonian Dancers",
+    "desc": "Scottish country dancing on Monday evenings at St James Church Hall – no partner needed, no experience needed, and every dance is walked through first. £4 a session, and a break over July and August.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "day": "Mondays, 7.30pm",
+    "link": "http://www.withamscotdance.org.uk/leigh/",
+    "cost": "Paid"
+  },
+  {
+    "name": "Leigh Floral Arrangement Group",
+    "desc": "A friendly afternoon of flowers, demonstrations and tea at Highlands Methodist Church on the last Friday of the month. Visitors welcome; doesn’t run in August.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Paid",
+    "day": "Last Friday monthly",
+    "search": "Leigh Floral Arrangement Group Highlands Methodist"
+  },
+  {
+    "name": "Highlands Methodist Hobbies Group",
+    "desc": "Drop in for tea, a bring-and-share lunch and whatever the group is making – card making, calligraphy, flower arranging, banners and jigsaws.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Free",
+    "day": "1st & 3rd Thursday, 10am",
+    "link": "https://www.highlandsmethodist.org.uk/activities/"
+  },
+  {
+    "name": "Arts & Crafts Group – Shoeburyness",
+    "desc": "A relaxed adults’ session at Shoeburyness Youth & Community Centre – bring your own project or join in, with board games, table tennis and always a cup of tea.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Free",
+    "day": "Fridays, 11.30am",
+    "search": "Arts and Crafts Group Shoeburyness Youth Community Centre"
+  },
+  {
+    "name": "The Jazz Centre UK",
+    "desc": "A jazz museum and cultural hub at the Beecroft Gallery – heritage collections from famous musicians, live events and workshops, and a big library of books, vinyl and CDs to browse.",
+    "cat": "Days out / Free things",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Various days",
+    "link": "https://www.thejazzcentreuk.co.uk/"
+  },
+  {
+    "name": "Royal Naval Association – Southend Branch",
+    "desc": "A welcoming club on East Street open every day, with branch meetings on the second Sunday of the month. Serving and former Naval personnel, families and supporters.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Open daily",
+    "link": "https://www.royal-naval-association.co.uk/branches/southend-on-sea"
+  },
+  {
+    "name": "Balmoral Community Centre",
+    "desc": "The true centre of its community – home to dozens of clubs, societies and classes, and a comfortable base for anything from a lunch club to a family celebration.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "day": "Various days",
+    "link": "https://balmoralcentre.com/"
+  },
+  {
+    "name": "The Haven Community Hub",
+    "desc": "A warm, easy place to spend a morning – Millie’s community café, comfortable seating, free wi-fi, leisure groups and keep-fit upstairs. Run by Age Concern Southend.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "charity": true,
+    "day": "Mon–Fri, 9.30am–3.30pm",
+    "link": "https://ageconcernsouthend.co.uk/the-haven-community-hub/"
+  },
+  {
+    "name": "Club 50+",
+    "desc": "Arts, sport and social activities for the over-50s from Age Concern Southend, based at The Haven Community Hub – plus advice, befriending and day care if you need it.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "charity": true,
+    "day": "Mon–Fri, 9.30am–3.30pm",
+    "link": "https://ageconcernsouthend.co.uk/"
+  },
+  {
+    "name": "Mendip Community Group",
+    "desc": "A Thursday-morning coffee morning and warm space at the Bridgwater Drive church – tea, coffee, hot chocolate and filled rolls. Everyone welcome.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "day": "Thursdays, 9am",
+    "link": "https://bridgwaterdriveurc.org.uk/regular-activities/"
+  },
+  {
+    "name": "St David’s Lunch Club",
+    "desc": "A warm, friendly Wednesday lunch club in Eastwood with proper home cooking – two courses and a cuppa for a few pounds. Dial-a-ride transport can be arranged.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Eastwood",
+    "cost": "Donation",
+    "day": "Wednesdays, 12pm",
+    "link": "https://www.stdavidseastwood.org.uk/groups/"
+  },
+  {
+    "name": "St Helen’s Friendship Club",
+    "desc": "Connection and laughter every Tuesday in the parish hall at St Helen’s, Westcliff – one of several friendly groups the parish runs. All welcome.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "day": "Tuesdays, 11am–2pm",
+    "link": "https://www.sthelenswestcliff.org.uk/"
+  },
+  {
+    "name": "Earls Hall Fellowship Hall Drop-in",
+    "desc": "The hall is open for tea, coffee and a chat two days a week – a safe, local space made for anyone who finds busy rooms or social isolation hard.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "day": "Wed & Thu, 9am–3pm",
+    "search": "Earls Hall Baptist Church Westcliff"
+  },
+  {
+    "name": "Thorpe Bay Friendship Coffee Mornings",
+    "desc": "Relax and chat every Wednesday morning at Thorpe Bay Methodist Church, with a dementia-friendly Memory Worship service and activities on the first Monday of the month.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Thorpe Bay",
+    "cost": "Free",
+    "day": "Wednesdays, 10am",
+    "link": "https://www.tbmchurch.org/"
+  },
+  {
+    "name": "St Clement’s Knit & Natter",
+    "desc": "A weekly group for knitting, crochet, cross-stitch and any other craft – tea, coffee and lots of chat provided. Friday lunches run in the church too.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Free",
+    "day": "Weekly",
+    "link": "https://www.stclementschurch.org.uk/"
+  },
+  {
+    "name": "Shoebury & Thorpe Bay u3a",
+    "desc": "Over 100 interest groups for people no longer in full-time work – languages, walking, handicrafts, music, exercise and games. Something for everyone.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.shoeburyu3a.org.uk/"
+  },
+  {
+    "name": "Southend & District Pensioners Campaign Group",
+    "desc": "A sociable monthly meeting at the Balmoral Centre with a guest speaker on anything from Citizens Advice to hidden London. Going since 1985.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "day": "3rd Wednesday monthly",
+    "link": "http://www.southendpensioners.org.uk/"
+  },
+  {
+    "name": "Civil Service Pensioners’ Alliance – Southend",
+    "desc": "The local group of the national CSPA – meetings with an interesting talk, a chat with friends and news on pensioner matters. Covers the SS postcodes.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Monthly",
+    "link": "https://www.cspa.co.uk/"
+  },
+  {
+    "name": "Rotary Club of Southend-on-Sea",
+    "desc": "The first Rotary club in East Anglia, chartered in 1921 – service-minded people who fundraise, run projects and enjoy each other’s company.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.rotary-ribi.org/clubs/homepage.php?ClubID=1427"
+  },
+  {
+    "name": "Rotary Club of Leigh on Sea",
+    "desc": "A local Rotary club meeting Monday evenings at Boyce Hill Golf Club and Saxon Hall, picking its own projects and charities to support.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Paid",
+    "day": "Mondays",
+    "link": "https://www.rotary-ribi.org/clubs/homepage.php?ClubID=1416"
+  },
+  {
+    "name": "Lions Club of Leigh-on-Sea",
+    "desc": "“Having fun, serving the local community” – hands-on help for local organisations and people in need, with a sociable club behind it.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "day": "Various days",
+    "link": "https://leighlions.co.uk/"
+  },
+  {
+    "name": "Soroptimist International Southend & District",
+    "desc": "A worldwide women’s service organisation with a local club meeting monthly at Garons – friendship alongside work for women and girls.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "3rd Monday, 7.15pm",
+    "link": "https://sigbi.org/southend-on-sea-and-district/"
+  },
+  {
+    "name": "East Beach Residents Association",
+    "desc": "Set up in 2022 to bring East Beach together – quiz nights, Pimms in the garden, a summer fair in Norfolk Square and an AGM with a talk. Fundraises for local charities.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "day": "Various days",
+    "link": "https://eastbeachresidents.org/events/"
+  },
+  {
+    "name": "Milton Community Partnership",
+    "desc": "Weekly clubs and low-cost family days out from St Mark’s Centre – a toddler group, an after-school family club, stitch and chat, and fitness classes.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "day": "Tue & Thu",
+    "link": "https://www.facebook.com/groups/miltoncommunitypartnerships/"
+  },
+  {
+    "name": "The Len Forge Centre",
+    "desc": "A busy community sports centre on Eastwoodbury Lane – 3G and grass pitches, a function hall with a bar, and regular darts nights and family fun days.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Various days",
+    "link": "https://www.facebook.com/lenforgecentre/"
+  },
+  {
+    "name": "The IronWorks",
+    "desc": "Southend’s community arts and culture venue on the High Street – live music, theatre, comedy, spoken word, workshops, pop-up markets and Solly’s coffee shop.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Various days",
+    "link": "https://ironworkssouthend.co.uk/"
+  },
+  {
+    "name": "Essex Asian Women’s Association",
+    "desc": "A long-established association supporting and connecting Asian women in Southend – advice, health information and celebrations of local heritage.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "day": "Various days",
+    "link": "http://eawasouthend.org/"
+  },
+  {
+    "name": "Southend-on-Sea Pride",
+    "desc": "The local Pride charity – a family-friendly festival, an LGBTQ+ march and events through the year celebrating and supporting queer Southend.",
+    "cat": "Days out / Free things",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "charity": true,
+    "day": "Various days",
+    "link": "https://www.facebook.com/SouthendonSeaPride/"
+  },
+  {
+    "name": "Southchurch Croquet Club",
+    "desc": "Croquet with no age or ability restrictions, played at Rayleigh Cricket Club three mornings a week. Beginners are coached from scratch.",
+    "cat": "Sport & Active",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Rayleigh",
+    "cost": "Paid",
+    "day": "Mon, Tue & Thu, 10am",
+    "search": "Southchurch Croquet Club Rayleigh"
+  },
+  {
+    "name": "Shoebury Park Bowls Club",
+    "desc": "A parks bowls club welcoming visitors and new members through the season – free instruction from registered coaches and no obligation to join.",
+    "cat": "Sport & Active",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Paid",
+    "day": "April–September",
+    "link": "https://www.shoeburyparkbowlsclub.co.uk/"
+  },
+  {
+    "name": "Essex County Bowling Club",
+    "desc": "Westcliff’s best-kept secret since 1906 – two grass greens outdoors and a six-rink indoor carpet, so bowls all year round. Come and have a chat first.",
+    "cat": "Sport & Active",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.essexcountybowlsclub.com/"
+  },
+  {
+    "name": "Belfairs Methodist Badminton Club",
+    "desc": "A friendly Tuesday-evening club for players of all standards – no leagues, just good exercise and light competition. Runs most of the year.",
+    "cat": "Sport & Active",
+    "ages": [
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Paid",
+    "day": "Tuesdays, 8pm",
+    "search": "Belfairs Methodist Badminton Club Leigh on Sea"
+  },
+  {
+    "name": "Trinity Football Club",
+    "desc": "One of Southend’s largest development clubs with 40+ teams from age 3 upwards – including free Trinity Cubs training sessions for 3–6 year olds.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://trinityfc.com/"
+  },
+  {
+    "name": "Southend-on-Sea & EMT Cricket Club",
+    "desc": "Cricket for boys and girls of all ages and abilities plus senior sides, based at the pavilion in Southchurch Park with winter training indoors.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southchurch",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://sosemtcc.play-cricket.com/"
+  },
+  {
+    "name": "Simply Stride / Senior Stride",
+    "desc": "Walking sessions that fold in yoga, pilates and mindfulness techniques – weekly around Leigh, Chalkwell, Priory Park and Thorpe Bay, with gentler Senior Stride groups.",
+    "cat": "Sport & Active",
+    "ages": [
+      "35-60",
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://www.simplystride.co.uk/leigh-chalkwell/"
+  },
+  {
+    "name": "Brazilarte Academy",
+    "desc": "Brazilian martial arts, dance, music and art for children and adults – capoeira, jiu jitsu, percussion and CapoYoga, six days a week inside the Victoria Centre.",
+    "cat": "Sport & Active",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://brazilarteacademy.co.uk/"
+  },
+  {
+    "name": "Triple Ts Youth Club",
+    "desc": "Weekly youth clubs for 8–12 year olds in central Southend, run by Turning Tides team leaders and local volunteers – cooking, first aid, games and trips out.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "charity": true,
+    "day": "Mon, Tue & Thu",
+    "link": "https://www.savs-southend.org/savs-project/triple-ts-youth-club/"
+  },
+  {
+    "name": "Shoebury Youth Centre",
+    "desc": "Junior club on Friday afternoons for ages 8 to year 6 and senior sessions for 13+ in the evening – football, art, pool, cooking, music and games. SEND groups on Thursdays.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18"
+    ],
+    "area": "Shoeburyness",
+    "cost": "Free",
+    "day": "Thu & Fri",
+    "search": "Shoebury Youth Centre Delaware Road"
+  },
+  {
+    "name": "1312 (City of Southend-on-Sea) RAF Air Cadets",
+    "desc": "Challenge, adventure and new skills for young people – you join as a trial and get eased in gradually. Friday evenings and Sunday mornings on Eastwoodbury Crescent.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18"
+    ],
+    "area": "Southend Central",
+    "day": "Fri 7.30pm & Sun 10am",
+    "link": "https://www.facebook.com/1312squadron/"
+  },
+  {
+    "name": "St John Ambulance – Leigh Badgers & Cadets",
+    "desc": "Badgers (7–10) and Cadets (10–17) meet weekly for first aid, fun and adventure, earning badges along the way. Leigh Bouncy Badgers run alongside.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18"
+    ],
+    "area": "Leigh-on-Sea",
+    "charity": true,
+    "day": "Weekly",
+    "link": "https://www.sja.org.uk/"
+  },
+  {
+    "name": "Beach School Explorers",
+    "desc": "Sea safaris, holiday clubs and rock-pooling sessions along the Southend shore – hands-on, all ages, and full of cool sea life facts.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Paid",
+    "day": "Various days",
+    "link": "https://beachschoolexplorers.co.uk/"
+  },
+  {
+    "name": "ATF (Achieve Thrive Flourish)",
+    "desc": "Dozens of free community groups across Southend, many built around sport and activity – plus beach days, picnics and low-cost events from The Hive at Garon Park.",
+    "cat": "Kids & Family",
+    "ages": [
+      "0-18",
+      "18-35",
+      "35-60",
+      "60+"
+    ],
+    "area": "Southend Central",
+    "cost": "Free",
+    "charity": true,
+    "day": "Various days",
+    "link": "https://www.atfcommunity.com/"
+  },
+  {
+    "name": "Neurodivergent Safe Space",
+    "desc": "A weekly club in Westcliff for neurodivergent teens and young adults aged 13–20 – activities, trips out, neurodivergent adults to talk to, and a space that’s theirs.",
+    "cat": "Support groups",
+    "ages": [
+      "0-18",
+      "18-35"
+    ],
+    "area": "Westcliff-on-Sea",
+    "cost": "Free",
+    "charity": true,
+    "day": "Thursdays, 12–2.30pm",
+    "link": "https://www.neurodivergentsafespace.co.uk/"
+  },
+  {
+    "name": "Links Club – Leigh Road Baptist Church",
+    "desc": "A Monday-morning group in The Stables Lounge where retired people and the over-60s meet for friendship and company – come and share your enthusiasms with others.",
+    "cat": "Social & Friendship",
+    "ages": [
+      "60+"
+    ],
+    "area": "Leigh-on-Sea",
+    "cost": "Free",
+    "day": "Mondays, 10am",
+    "link": "https://www.lrbc.org.uk/whats_on/retired-people/links.php"
   }
 ]

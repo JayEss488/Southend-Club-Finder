@@ -134,6 +134,12 @@ def e(s):
     return html.escape(str(s or ""), quote=True)
 
 
+def long_date(d=None):
+    """'7 August 2025' - strftime('%-d') is glibc-only, so build the day by hand."""
+    d = d or date.today()
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
 def club_url(c):
     if c.get("link"):
         return c["link"]
@@ -289,10 +295,10 @@ CATEGORY_TEMPLATE = '''<!DOCTYPE html>
 <body>
 <div style="min-height:100%;background:var(--color-bg);padding-bottom:var(--space-8)">
 
-  <nav class="nav" style="max-width:1160px;margin:0 auto;width:100%">
+  <nav class="nav" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%">
     <a class="nav-brand" href="../../" style="font-weight:400;text-decoration:none"><span style="color:var(--color-accent);font-weight:700">Southend</span> Club &amp; Group Finder</a>
     <a href="../../">Browse all</a>
-    <a href="../../#suggest">Suggest a club</a>
+    <a class="btn btn-primary" href="{form}" target="_blank" rel="noopener" style="color:var(--color-bg);padding:9px 18px">Add / correct a club</a>
   </nav>
 
   <header style="max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
@@ -320,9 +326,9 @@ CATEGORY_TEMPLATE = '''<!DOCTYPE html>
     <div style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
       <div style="position:relative;max-width:560px">
         <span class="tag tag-accent-2">Help it grow</span>
-        <h2 style="font-size:32px;margin:var(--space-2) 0 var(--space-3)">Know a {lower} group we've missed?</h2>
+        <h2 style="font-size:32px;margin:var(--space-2) 0 var(--space-3)">Know a {lower} group we've missed &ndash; or spotted something wrong?</h2>
         <p style="font-size:17px;max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
-        <a class="btn btn-primary" href="{form}" target="_blank" rel="noopener" style="margin-top:var(--space-2)">Suggest a club {arrow}</a>
+        <a class="btn btn-primary" href="{form}" target="_blank" rel="noopener" style="margin-top:var(--space-2)">Add / correct a club {arrow}</a>
       </div>
     </div>
   </section>
@@ -389,7 +395,7 @@ def build_category_pages(clubs):
             intro=e(cfg["intro"]),
             count=len(members),
             noun="club" if len(members) == 1 else "clubs and groups",
-            updated=date.today().strftime("%-d %B %Y"),
+            updated=long_date(),
             nav=category_nav(cfg["slug"], depth=2),
             cards="\n".join(render_card(c) for c in members),
             lower=cfg["cat"].split(" ")[0].lower(),
@@ -431,7 +437,7 @@ def static_listing(clubs):
     <ul style="list-style:none;padding:0;margin:var(--space-4) 0 0;columns:2;column-gap:var(--space-6);max-width:100%">
 {chr(10).join(rows)}
     </ul>
-    <p class="text-muted" style="font-size:13px;margin-top:var(--space-4)">Last updated {date.today().strftime("%-d %B %Y")}.</p>
+    <p class="text-muted" style="font-size:13px;margin-top:var(--space-4)">Last updated {long_date()}.</p>
   </section>'''
 
 
