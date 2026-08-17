@@ -17,7 +17,37 @@
   [headers.values]
     Cache-Control = "public, max-age=300"
 
+# The pages are rebuilt whenever clubs.json changes, so they must revalidate -
+# but Netlify serves a strong ETag, so a repeat visit is a cheap 304 rather
+# than a full re-download.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/clubs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# The design-system folder name contains a content hash, so its contents can
+# never change under a given URL. Safe to cache for a year.
+[[headers]]
+  for = "/_ds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/ai-search.js"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/og-image.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

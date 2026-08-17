@@ -1,41 +1,16 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-MBR6SE31K8');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Clubs &amp; Friendship Groups in Southend-on-Sea | Meet People Locally</title>
 <meta name="description" content="Social clubs, meet-up groups and friendship circles for adults in Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs and community clubs.">
 <link rel="canonical" href="https://southend-club-finder.netlify.app/clubs/social-and-friendship/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Southend Club Finder">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Social Clubs &amp; Friendship Groups in Southend-on-Sea | Meet People Locally">
-<meta property="og:description" content="Social clubs, meet-up groups and friendship circles for adults in Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs and community clubs.">
-<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/social-and-friendship/">
-<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Social Clubs &amp; Friendship Groups in Southend-on-Sea | Meet People Locally">
-<meta name="twitter:description" content="Social clubs, meet-up groups and friendship circles for adults in Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs and community clubs.">
-<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="geo.region" content="GB-SOS">
-<meta name="geo.placename" content="Southend-on-Sea">
 <link rel="stylesheet" href="../../_ds/organic-c8255c1a-c4de-495b-9750-fe9e50ab7a2f/styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional"></noscript>
 <style>
   :root {
     --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
@@ -54,7 +29,80 @@
   html, body { margin: 0; background: var(--color-bg); }
   a { color: var(--color-accent); }
   a:hover { color: var(--color-accent-700); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--space-4); }
+
+  /* Fluid headings. clamp() means no breakpoint can be missed and the
+     headline never overflows a 320px screen. */
+  .hero-title { font-size: clamp(31px, 8.6vw, 52px); margin: 0; line-height: 1.06; }
+  .cat-title  { font-size: clamp(28px, 7.4vw, 44px); margin: 0 0 var(--space-3); line-height: 1.1; }
+  .sec-title  { font-size: clamp(23px, 5.6vw, 34px); }
+  .lede       { font-size: clamp(15px, 3.6vw, 17px); line-height: 1.6; }
+
+  /* min() is load-bearing: a bare minmax(260px, 1fr) forces a 260px column
+     and overflows the viewport horizontally on a 320px phone. */
+  .card-grid {
+    display: grid; gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; padding: 7px 14px;
+    border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer;
+    font-family: var(--font-body); white-space: nowrap;
+    background: var(--color-bg); color: var(--color-text);
+    border: 1px solid var(--color-divider);
+    transition: background .12s, color .12s;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent); color: var(--color-bg);
+    border-color: var(--color-accent);
+  }
+
+  .az-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; columns: 2; column-gap: var(--space-6); }
+  .az-list li { break-inside: avoid; margin-bottom: var(--space-3); }
+
+  /* Purely decorative blurred circles. They are absolutely positioned against
+     a 1160px canvas, so on a phone they drift over the text. */
+  .deco { position: absolute; border-radius: 50%; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .deco { display: none; }
+    .az-list { columns: 1; }
+    .hero { padding-top: var(--space-4); }
+    .nav { flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-inline: var(--space-4); }
+    .nav-brand { font-size: 16px; margin-right: auto; flex: 1 1 100%; }
+    .promo { padding: var(--space-6) var(--space-4) !important; }
+    .filter-card { padding: var(--space-3) !important; }
+  }
+
+  @media (max-width: 460px) {
+    .chip { padding: 6px 11px; font-size: 12.5px; }
+    .nav .btn { padding: 8px 14px; font-size: 13px; }
+    .card-meta { font-size: 11.5px; }
+  }
+
+  /* Anything hidden by the filter script must stay hidden even though the
+     grid children are display:grid items. */
+  [hidden] { display: none !important; }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Southend Club Finder">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Social Clubs &amp; Friendship Groups in Southend-on-Sea | Meet People Locally">
+<meta property="og:description" content="Social clubs, meet-up groups and friendship circles for adults in Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs and community clubs.">
+<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/social-and-friendship/">
+<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social Clubs &amp; Friendship Groups in Southend-on-Sea | Meet People Locally">
+<meta name="twitter:description" content="Social clubs, meet-up groups and friendship circles for adults in Southend-on-Sea - for new arrivals, over-60s, women’s groups, choirs and community clubs.">
+<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="geo.region" content="GB-SOS">
+<meta name="geo.placename" content="Southend-on-Sea">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +118,7 @@
         "@type": "WebSite",
         "@id": "https://southend-club-finder.netlify.app/#website"
       },
-      "dateModified": "2026-08-13"
+      "dateModified": "2026-08-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -93,7 +141,7 @@
       "@type": "ItemList",
       "name": "Social clubs and friendship groups in Southend-on-Sea",
       "url": "https://southend-club-finder.netlify.app/clubs/social-and-friendship/",
-      "numberOfItems": 50,
+      "numberOfItems": 49,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -300,26 +348,6 @@
           "position": 11,
           "item": {
             "@type": "Organization",
-            "name": "Arts & Crafts Group – Shoeburyness",
-            "description": "A relaxed adults’ session at Shoeburyness Youth & Community Centre – bring your own project or join in, with board games, table tennis and always a cup of tea.",
-            "url": "https://www.facebook.com/search/top?q=Arts%20and%20Crafts%20Group%20Shoeburyness%20Youth%20Community%20Centre",
-            "areaServed": {
-              "@type": "Place",
-              "name": "Shoeburyness, Southend-on-Sea, Essex, UK"
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Shoeburyness",
-              "addressRegion": "Essex",
-              "addressCountry": "GB"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 12,
-          "item": {
-            "@type": "Organization",
             "name": "Mendip Community Group",
             "description": "A Thursday-morning coffee morning and warm space at the Bridgwater Drive church – tea, coffee, hot chocolate and filled rolls. Everyone welcome.",
             "url": "https://bridgwaterdriveurc.org.uk/regular-activities/",
@@ -337,7 +365,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 12,
           "item": {
             "@type": "Organization",
             "name": "St Helen’s Friendship Club",
@@ -357,7 +385,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 13,
           "item": {
             "@type": "Organization",
             "name": "Earls Hall Fellowship Hall Drop-in",
@@ -377,7 +405,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 14,
           "item": {
             "@type": "Organization",
             "name": "Thorpe Bay Friendship Coffee Mornings",
@@ -397,7 +425,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 15,
           "item": {
             "@type": "Organization",
             "name": "St Clement’s Knit & Natter",
@@ -417,7 +445,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 16,
           "item": {
             "@type": "Organization",
             "name": "Milton Community Partnership",
@@ -437,7 +465,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 17,
           "item": {
             "@type": "Organization",
             "name": "Links Club – Leigh Road Baptist Church",
@@ -457,7 +485,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 18,
           "item": {
             "@type": "Organization",
             "name": "St David’s Lunch Club",
@@ -477,7 +505,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 19,
           "item": {
             "@type": "Organization",
             "name": "Ambleside Social Club",
@@ -497,7 +525,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 20,
           "item": {
             "@type": "Organization",
             "name": "Naval and Military Club",
@@ -517,7 +545,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 22,
+          "position": 21,
           "item": {
             "@type": "Organization",
             "name": "Grange Celtic Supporters Club",
@@ -537,7 +565,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 23,
+          "position": 22,
           "item": {
             "@type": "Organization",
             "name": "Ekco Social & Sports Club",
@@ -557,7 +585,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 24,
+          "position": 23,
           "item": {
             "@type": "Organization",
             "name": "Centre Café – Belle Vue",
@@ -577,7 +605,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 25,
+          "position": 24,
           "item": {
             "@type": "Organization",
             "name": "Southend-on-Sea u3a",
@@ -597,7 +625,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 26,
+          "position": 25,
           "item": {
             "@type": "Organization",
             "name": "Westcliff-on-Sea Women’s Institute",
@@ -617,7 +645,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 27,
+          "position": 26,
           "item": {
             "@type": "Organization",
             "name": "Southend Chess Club",
@@ -637,7 +665,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 28,
+          "position": 27,
           "item": {
             "@type": "Organization",
             "name": "Essex Society for Family History – SE Essex",
@@ -657,7 +685,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 29,
+          "position": 28,
           "item": {
             "@type": "Organization",
             "name": "Leigh Caledonian Dancers",
@@ -677,7 +705,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 30,
+          "position": 29,
           "item": {
             "@type": "Organization",
             "name": "Leigh Floral Arrangement Group",
@@ -697,7 +725,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 31,
+          "position": 30,
           "item": {
             "@type": "Organization",
             "name": "Royal Naval Association – Southend Branch",
@@ -717,7 +745,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 32,
+          "position": 31,
           "item": {
             "@type": "Organization",
             "name": "Shoebury & Thorpe Bay u3a",
@@ -737,7 +765,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 33,
+          "position": 32,
           "item": {
             "@type": "Organization",
             "name": "Civil Service Pensioners’ Alliance – Southend",
@@ -757,7 +785,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 34,
+          "position": 33,
           "item": {
             "@type": "Organization",
             "name": "Rotary Club of Southend-on-Sea",
@@ -777,7 +805,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 35,
+          "position": 34,
           "item": {
             "@type": "Organization",
             "name": "Rotary Club of Leigh on Sea",
@@ -797,7 +825,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 36,
+          "position": 35,
           "item": {
             "@type": "Organization",
             "name": "Soroptimist International Southend & District",
@@ -817,7 +845,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 37,
+          "position": 36,
           "item": {
             "@type": "Organization",
             "name": "Southend Vox",
@@ -837,7 +865,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 38,
+          "position": 37,
           "item": {
             "@type": "Organization",
             "name": "Southend Irish Association",
@@ -857,7 +885,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 39,
+          "position": 38,
           "item": {
             "@type": "Organization",
             "name": "International German Club",
@@ -877,7 +905,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 40,
+          "position": 39,
           "item": {
             "@type": "Organization",
             "name": "Southend UFO & Paranormal Group",
@@ -897,7 +925,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 41,
+          "position": 40,
           "item": {
             "@type": "Organization",
             "name": "AGES AHA – Archaeology Group",
@@ -917,7 +945,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 42,
+          "position": 41,
           "item": {
             "@type": "Organization",
             "name": "Balmoral Community Centre",
@@ -937,7 +965,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 43,
+          "position": 42,
           "item": {
             "@type": "Organization",
             "name": "The Haven Community Hub",
@@ -957,7 +985,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 44,
+          "position": 43,
           "item": {
             "@type": "Organization",
             "name": "Club 50+",
@@ -977,7 +1005,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 45,
+          "position": 44,
           "item": {
             "@type": "Organization",
             "name": "Southend & District Pensioners Campaign Group",
@@ -997,7 +1025,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 46,
+          "position": 45,
           "item": {
             "@type": "Organization",
             "name": "Lions Club of Leigh-on-Sea",
@@ -1017,7 +1045,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 47,
+          "position": 46,
           "item": {
             "@type": "Organization",
             "name": "East Beach Residents Association",
@@ -1037,7 +1065,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 48,
+          "position": 47,
           "item": {
             "@type": "Organization",
             "name": "The Len Forge Centre",
@@ -1057,7 +1085,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 49,
+          "position": 48,
           "item": {
             "@type": "Organization",
             "name": "The IronWorks",
@@ -1077,7 +1105,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 50,
+          "position": 49,
           "item": {
             "@type": "Organization",
             "name": "Essex Asian Women’s Association",
@@ -1100,34 +1128,41 @@
   ]
 }
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBR6SE31K8');
+</script>
 </head>
 <body>
 <div style="min-height:100%;background:var(--color-bg);padding-bottom:var(--space-8)">
 
-  <nav class="nav" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%">
+  <nav class="nav wrap" style="position:relative;z-index:2;width:100%">
     <a class="nav-brand" href="../../" style="font-weight:400;text-decoration:none"><span style="color:var(--color-accent);font-weight:700">Southend</span> Club &amp; Group Finder</a>
     <a href="../../">Browse all</a>
     <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="color:var(--color-bg);padding:9px 18px">Add / correct a club</a>
   </nav>
 
-  <header style="max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
+  <header class="hero wrap" style="padding-top:var(--space-6);padding-bottom:var(--space-4)">
     <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:var(--space-3)">
       <a href="../../">Home</a> <span class="text-muted">/</span> <span class="text-muted">Social &amp; Friendship</span>
     </nav>
-    <h1 style="font-size:44px;margin:0 0 var(--space-3);line-height:1.08;max-width:760px">Social clubs and friendship groups in Southend-on-Sea</h1>
-    <p style="font-size:17px;max-width:660px;line-height:1.6">Making friends as an adult is awkward, and these groups exist because other people found it hard too. Some are long-standing members’ clubs with a bar and a quiz night; others are informal meet-ups where a dozen people get a coffee and see who turns up.</p>
-    <p style="font-size:14px" class="text-muted"><strong>50</strong> clubs and groups listed &middot; last updated 13 August 2026</p>
+    <h1 class="cat-title" style="max-width:760px">Social clubs and friendship groups in Southend-on-Sea</h1>
+    <p class="lede" style="max-width:660px">Making friends as an adult is awkward, and these groups exist because other people found it hard too. Some are long-standing members’ clubs with a bar and a quiz night; others are informal meet-ups where a dozen people get a coffee and see who turns up.</p>
+    <p style="font-size:14px" class="text-muted"><strong>49</strong> clubs and groups listed &middot; last updated 17 August 2026</p>
   </header>
 
-  <section style="max-width:1160px;margin:0 auto var(--space-6);padding:0 var(--space-4)">
+  <section class="wrap" style="margin-bottom:var(--space-6)">
     <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);display:block;margin-bottom:8px">Other categories</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="../../clubs/kids-and-family/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Kids &amp; Family</a><span class="tag tag-accent" style="padding:7px 14px;border-radius:999px;font-size:13px">Social &amp; Friendship</span><a href="../../clubs/sport-and-active/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Sport &amp; Active</a><a href="../../clubs/support-groups/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Support groups</a><a href="../../clubs/days-out-and-free-things/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Days out / Free things</a></div>
   </section>
 
-  <main style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">
+  <main class="wrap">
     <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Social &amp; Friendship listings</h2>
-    <div style="display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
-        <div class="card elev-sm" style="gap:var(--space-3)">
+    <div class="card-grid">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Get Up Get Out Get Social Essex</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A sociable Meetup group for the over-35s – relaxed get-togethers and outings to make new friends across Essex.</p>
@@ -1138,7 +1173,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.meetup.com/get-up-get-out-get-social-essex/?recSource=chapter-search&amp;recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&amp;searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&amp;eventOrigin=find_page" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">South East Essex Social Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A Meetup community organising regular socials and activities for adults around south-east Essex.</p>
@@ -1149,7 +1184,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.meetup.com/south-east-essex-social-group/?recSource=chapter-search&amp;recId=00516c02-d8cf-4c31-b1f3-42e85b5850e9&amp;searchId=b4d20043-3de8-4f30-bf9a-af7134f63ffc&amp;eventOrigin=find_page" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Essex &amp; Suffolk Friends</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A big, inclusive friendship group with thousands of members and regular Southend-based meet-ups and socials.</p>
@@ -1160,7 +1195,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Essex%20and%20Suffolk%20Friends" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Mums Together</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Sociable meet-ups for mums – think picnics in Priory Park with blankets and games. Bring the family and say hello.</p>
@@ -1171,7 +1206,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Mums%20Together%20Southend" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Gals Mingal</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly women’s group for making real local friendships – for you, and a social life for the whole family.</p>
@@ -1182,7 +1217,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Gals%20Mingal%20Southend" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Techmeet</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly community of IT pros, businesses and tech enthusiasts – monthly meetup (3rd Thursday) at The Board Game Hut covering software, AI, Raspberry Pi, robotics and more, plus hackathons and coding workshops. Over 18s.</p>
@@ -1193,7 +1228,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.meetup.com/southendtechmeet/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Southend 30/40s Women’s Social</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A welcoming Meetup group for women in their 30s and 40s – coffees, meals and nights out to build local friendships.</p>
@@ -1204,7 +1239,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.meetup.com/find/?keywords=Southend%20Women%20Social" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Step Out Essex</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A social group for neurodivergent and socially anxious young adults in their 18s to 30s – low-pressure meet-ups to build confidence and make friends.</p>
@@ -1215,7 +1250,7 @@
           </div>
           <a class="btn btn-secondary" href="https://stepoutessex.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">W4W (Women for Women) Essex</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A social group for women who love women across Essex – meals out, pool, beach days, film nights and coffee. Over 18s, whoever you are.</p>
@@ -1226,7 +1261,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.w4wessex.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Highlands Methodist Hobbies Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Drop in for tea, a bring-and-share lunch and whatever the group is making – card making, calligraphy, flower arranging, banners and jigsaws.</p>
@@ -1237,18 +1272,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.highlandsmethodist.org.uk/activities/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
-          <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
-          <h3 class="card-title" style="font-size:20px">Arts &amp; Crafts Group – Shoeburyness</h3>
-          <p class="card-body" style="font-size:14px;line-height:1.5">A relaxed adults’ session at Shoeburyness Youth &amp; Community Centre – bring your own project or join in, with board games, table tennis and always a cup of tea.</p>
-          <div class="card-meta" style="flex-wrap:wrap;gap:4px 14px">
-            <span style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Shoeburyness</span>
-            <span>35–60, 60+</span>
-            <span>Fridays, 11.30am</span>
-          </div>
-          <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Arts%20and%20Crafts%20Group%20Shoeburyness%20Youth%20Community%20Centre" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
-        </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Mendip Community Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A Thursday-morning coffee morning and warm space at the Bridgwater Drive church – tea, coffee, hot chocolate and filled rolls. Everyone welcome.</p>
@@ -1259,7 +1283,7 @@
           </div>
           <a class="btn btn-secondary" href="https://bridgwaterdriveurc.org.uk/regular-activities/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">St Helen’s Friendship Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Connection and laughter every Tuesday in the parish hall at St Helen’s, Westcliff – one of several friendly groups the parish runs. All welcome.</p>
@@ -1270,7 +1294,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.sthelenswestcliff.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Earls Hall Fellowship Hall Drop-in</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The hall is open for tea, coffee and a chat two days a week – a safe, local space made for anyone who finds busy rooms or social isolation hard.</p>
@@ -1281,7 +1305,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Earls%20Hall%20Baptist%20Church%20Westcliff" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Thorpe Bay Friendship Coffee Mornings</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Relax and chat every Wednesday morning at Thorpe Bay Methodist Church, with a dementia-friendly Memory Worship service and activities on the first Monday of the month.</p>
@@ -1292,7 +1316,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.tbmchurch.org/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">St Clement’s Knit &amp; Natter</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A weekly group for knitting, crochet, cross-stitch and any other craft – tea, coffee and lots of chat provided. Friday lunches run in the church too.</p>
@@ -1303,7 +1327,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.stclementschurch.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Milton Community Partnership</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Weekly clubs and low-cost family days out from St Mark’s Centre – a toddler group, an after-school family club, stitch and chat, and fitness classes.</p>
@@ -1314,7 +1338,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/groups/miltoncommunitypartnerships/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Links Club – Leigh Road Baptist Church</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A Monday-morning group in The Stables Lounge where retired people and the over-60s meet for friendship and company – come and share your enthusiasms with others.</p>
@@ -1325,7 +1349,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.lrbc.org.uk/whats_on/retired-people/links.php" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-neutral">Donation</span></div>
           <h3 class="card-title" style="font-size:20px">St David’s Lunch Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A warm, friendly Wednesday lunch club in Eastwood with proper home cooking – two courses and a cuppa for a few pounds. Dial-a-ride transport can be arranged.</p>
@@ -1336,7 +1360,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.stdavidseastwood.org.uk/groups/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Ambleside Social Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Family-friendly social club on Ambleside Drive with live bands, darts, pool, snooker, a garden and seasonal events for children at Easter, Halloween and Christmas.</p>
@@ -1347,7 +1371,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/amblesidesocialclubsouthend/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Naval and Military Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A historic social club on Royal Terrace overlooking the estuary – three bars, live music, quiz nights, karaoke and a function room, steeped in character since 1920. Open to all, family friendly.</p>
@@ -1358,7 +1382,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.nandmclub.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Grange Celtic Supporters Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A sociable sports supporters’ club for adults, with children welcome too – a warm spot if you enjoy sport.</p>
@@ -1369,7 +1393,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Grange%20Celtic%20Supporters%20Club%20Southend" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Ekco Social &amp; Sports Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A community sports and social club with jazz nights, live sport and a new outdoor play area for the little ones.</p>
@@ -1380,7 +1404,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Ekco%20Social%20Sports%20Club%20Southend" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Centre Café – Belle Vue</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly community café at Belle Vue Baptist Church, with picnics and get-togethers in local parks.</p>
@@ -1391,7 +1415,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.bvbc.org.uk/centre-cafe/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend-on-Sea u3a</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A lifelong-learning co-operative for older people no longer in full-time work – dozens of interest groups from walking and knit-and-natter to canasta, run by members for members.</p>
@@ -1402,7 +1426,7 @@
           </div>
           <a class="btn btn-secondary" href="https://southend-on-sea.u3asite.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Westcliff-on-Sea Women’s Institute</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The WI as it actually is – hoteliers, teachers, mums and retirees who meet for talks, outings and a good natter. Now at Pebbles Café in The Haven Community Hub.</p>
@@ -1413,7 +1437,7 @@
           </div>
           <a class="btn btn-secondary" href="https://westcliffwi.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Chess Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A large, friendly club with players of every standard – Mondays at Ambleside Social Club and Fridays at Thorpe Bay Bridge Club. Turn up and play a game or two.</p>
@@ -1424,7 +1448,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.southendchessclub.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Essex Society for Family History – SE Essex</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A genealogy group for anyone tracing an Essex family tree, with monthly meetings in Southend and a big archive of local records to dig into.</p>
@@ -1435,7 +1459,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.esfh.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Leigh Caledonian Dancers</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Scottish country dancing on Monday evenings at St James Church Hall – no partner needed, no experience needed, and every dance is walked through first. £4 a session, and a break over July and August.</p>
@@ -1446,7 +1470,7 @@
           </div>
           <a class="btn btn-secondary" href="http://www.withamscotdance.org.uk/leigh/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Leigh Floral Arrangement Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly afternoon of flowers, demonstrations and tea at Highlands Methodist Church on the last Friday of the month. Visitors welcome; doesn’t run in August.</p>
@@ -1457,7 +1481,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Leigh%20Floral%20Arrangement%20Group%20Highlands%20Methodist" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Royal Naval Association – Southend Branch</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A welcoming club on East Street open every day, with branch meetings on the second Sunday of the month. Serving and former Naval personnel, families and supporters.</p>
@@ -1468,7 +1492,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.royal-naval-association.co.uk/branches/southend-on-sea" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Shoebury &amp; Thorpe Bay u3a</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Over 100 interest groups for people no longer in full-time work – languages, walking, handicrafts, music, exercise and games. Something for everyone.</p>
@@ -1479,7 +1503,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.shoeburyu3a.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Civil Service Pensioners’ Alliance – Southend</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The local group of the national CSPA – meetings with an interesting talk, a chat with friends and news on pensioner matters. Covers the SS postcodes.</p>
@@ -1490,7 +1514,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.cspa.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Rotary Club of Southend-on-Sea</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The first Rotary club in East Anglia, chartered in 1921 – service-minded people who fundraise, run projects and enjoy each other’s company.</p>
@@ -1501,7 +1525,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.rotary-ribi.org/clubs/homepage.php?ClubID=1427" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Rotary Club of Leigh on Sea</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A local Rotary club meeting Monday evenings at Boyce Hill Golf Club and Saxon Hall, picking its own projects and charities to support.</p>
@@ -1512,7 +1536,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.rotary-ribi.org/clubs/homepage.php?ClubID=1416" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Soroptimist International Southend &amp; District</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A worldwide women’s service organisation with a local club meeting monthly at Garons – friendship alongside work for women and girls.</p>
@@ -1523,7 +1547,7 @@
           </div>
           <a class="btn btn-secondary" href="https://sigbi.org/southend-on-sea-and-district/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Vox</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A fun, sociable community choir run entirely by volunteers, open to all genders 18 and over. Sings an eclectic mix of pop, show songs, spirituals and contemporary pieces.</p>
@@ -1534,7 +1558,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.southendvox.com" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Irish Association</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Nearly 50 years of Irish community in Southend – Craic agus Ceol music sessions on the last Friday of the month at the back bar of The Plough. All welcome.</p>
@@ -1545,7 +1569,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/Irishsouthend/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">International German Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A relaxed club for German speakers of any nationality – monthly club nights with talks, a raffle and a quiz, plus weekly Friday-afternoon chats on Zoom.</p>
@@ -1556,7 +1580,7 @@
           </div>
           <a class="btn btn-secondary" href="https://southendgermanclub.wordpress.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Southend UFO &amp; Paranormal Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Regular meetings for anyone curious about UFO sightings and the unexplained across south Essex. Sceptics as welcome as believers.</p>
@@ -1567,7 +1591,7 @@
           </div>
           <a class="btn btn-secondary" href="https://essexufo.group/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">AGES AHA – Archaeology Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Monthly evening talks on archaeology and local history at Hadleigh United Reformed Church – no background needed, visitors welcome.</p>
@@ -1578,7 +1602,7 @@
           </div>
           <a class="btn btn-secondary" href="http://ages-aha.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Balmoral Community Centre</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The true centre of its community – home to dozens of clubs, societies and classes, and a comfortable base for anything from a lunch club to a family celebration.</p>
@@ -1589,7 +1613,7 @@
           </div>
           <a class="btn btn-secondary" href="https://balmoralcentre.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-neutral">Charity-run</span></div>
           <h3 class="card-title" style="font-size:20px">The Haven Community Hub</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A warm, easy place to spend a morning – Millie’s community café, comfortable seating, free wi-fi, leisure groups and keep-fit upstairs. Run by Age Concern Southend.</p>
@@ -1600,7 +1624,7 @@
           </div>
           <a class="btn btn-secondary" href="https://ageconcernsouthend.co.uk/the-haven-community-hub/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span><span class="tag tag-neutral">Charity-run</span></div>
           <h3 class="card-title" style="font-size:20px">Club 50+</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Arts, sport and social activities for the over-50s from Age Concern Southend, based at The Haven Community Hub – plus advice, befriending and day care if you need it.</p>
@@ -1611,7 +1635,7 @@
           </div>
           <a class="btn btn-secondary" href="https://ageconcernsouthend.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Southend &amp; District Pensioners Campaign Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A sociable monthly meeting at the Balmoral Centre with a guest speaker on anything from Citizens Advice to hidden London. Going since 1985.</p>
@@ -1622,7 +1646,7 @@
           </div>
           <a class="btn btn-secondary" href="http://www.southendpensioners.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Lions Club of Leigh-on-Sea</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">“Having fun, serving the local community” – hands-on help for local organisations and people in need, with a sociable club behind it.</p>
@@ -1633,7 +1657,7 @@
           </div>
           <a class="btn btn-secondary" href="https://leighlions.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">East Beach Residents Association</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Set up in 2022 to bring East Beach together – quiz nights, Pimms in the garden, a summer fair in Norfolk Square and an AGM with a talk. Fundraises for local charities.</p>
@@ -1644,7 +1668,7 @@
           </div>
           <a class="btn btn-secondary" href="https://eastbeachresidents.org/events/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">The Len Forge Centre</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A busy community sports centre on Eastwoodbury Lane – 3G and grass pitches, a function hall with a bar, and regular darts nights and family fun days.</p>
@@ -1655,7 +1679,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/lenforgecentre/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">The IronWorks</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Southend’s community arts and culture venue on the High Street – live music, theatre, comedy, spoken word, workshops, pop-up markets and Solly’s coffee shop.</p>
@@ -1666,7 +1690,7 @@
           </div>
           <a class="btn btn-secondary" href="https://ironworkssouthend.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Social &amp; Friendship</span></div>
           <h3 class="card-title" style="font-size:20px">Essex Asian Women’s Association</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A long-established association supporting and connecting Asian women in Southend – advice, health information and celebrations of local heritage.</p>
@@ -1680,18 +1704,18 @@
     </div>
   </main>
 
-  <section style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
-    <div style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
+  <section class="wrap" style="margin-top:var(--space-8)">
+    <div class="promo" style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
       <div style="position:relative;max-width:560px">
         <span class="tag tag-accent-2">Help it grow</span>
-        <h2 style="font-size:32px;margin:var(--space-2) 0 var(--space-3)">Know a social group we've missed &ndash; or spotted something wrong?</h2>
-        <p style="font-size:17px;max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
+        <h2 class="sec-title" style="margin:var(--space-2) 0 var(--space-3)">Know a social group we've missed &ndash; or spotted something wrong?</h2>
+        <p class="lede" style="max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="margin-top:var(--space-2)">Add / correct a club <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       </div>
     </div>
   </section>
 
-  <footer style="max-width:1160px;margin:var(--space-8) auto 0;padding:var(--space-6) var(--space-4) 0;border-top:1px solid var(--color-divider)">
+  <footer class="wrap" style="margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--color-divider)">
     <div style="display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;padding-top:var(--space-4)">
       <div style="max-width:500px">
         <h2 style="font-size:18px;margin-bottom:var(--space-2)">Why this exists</h2>

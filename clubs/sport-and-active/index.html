@@ -1,41 +1,16 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-MBR6SE31K8');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sports Clubs &amp; Walking Groups in Southend-on-Sea | Running, Cycling, Bowls</title>
 <meta name="description" content="Running, walking, cycling, rugby, football, athletics and bowls clubs in Southend-on-Sea. Free parkruns and rambling groups through to established local clubs.">
 <link rel="canonical" href="https://southend-club-finder.netlify.app/clubs/sport-and-active/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Southend Club Finder">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Sports Clubs &amp; Walking Groups in Southend-on-Sea | Running, Cycling, Bowls">
-<meta property="og:description" content="Running, walking, cycling, rugby, football, athletics and bowls clubs in Southend-on-Sea. Free parkruns and rambling groups through to established local clubs.">
-<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/sport-and-active/">
-<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sports Clubs &amp; Walking Groups in Southend-on-Sea | Running, Cycling, Bowls">
-<meta name="twitter:description" content="Running, walking, cycling, rugby, football, athletics and bowls clubs in Southend-on-Sea. Free parkruns and rambling groups through to established local clubs.">
-<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="geo.region" content="GB-SOS">
-<meta name="geo.placename" content="Southend-on-Sea">
 <link rel="stylesheet" href="../../_ds/organic-c8255c1a-c4de-495b-9750-fe9e50ab7a2f/styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional"></noscript>
 <style>
   :root {
     --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
@@ -54,7 +29,80 @@
   html, body { margin: 0; background: var(--color-bg); }
   a { color: var(--color-accent); }
   a:hover { color: var(--color-accent-700); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--space-4); }
+
+  /* Fluid headings. clamp() means no breakpoint can be missed and the
+     headline never overflows a 320px screen. */
+  .hero-title { font-size: clamp(31px, 8.6vw, 52px); margin: 0; line-height: 1.06; }
+  .cat-title  { font-size: clamp(28px, 7.4vw, 44px); margin: 0 0 var(--space-3); line-height: 1.1; }
+  .sec-title  { font-size: clamp(23px, 5.6vw, 34px); }
+  .lede       { font-size: clamp(15px, 3.6vw, 17px); line-height: 1.6; }
+
+  /* min() is load-bearing: a bare minmax(260px, 1fr) forces a 260px column
+     and overflows the viewport horizontally on a 320px phone. */
+  .card-grid {
+    display: grid; gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; padding: 7px 14px;
+    border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer;
+    font-family: var(--font-body); white-space: nowrap;
+    background: var(--color-bg); color: var(--color-text);
+    border: 1px solid var(--color-divider);
+    transition: background .12s, color .12s;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent); color: var(--color-bg);
+    border-color: var(--color-accent);
+  }
+
+  .az-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; columns: 2; column-gap: var(--space-6); }
+  .az-list li { break-inside: avoid; margin-bottom: var(--space-3); }
+
+  /* Purely decorative blurred circles. They are absolutely positioned against
+     a 1160px canvas, so on a phone they drift over the text. */
+  .deco { position: absolute; border-radius: 50%; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .deco { display: none; }
+    .az-list { columns: 1; }
+    .hero { padding-top: var(--space-4); }
+    .nav { flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-inline: var(--space-4); }
+    .nav-brand { font-size: 16px; margin-right: auto; flex: 1 1 100%; }
+    .promo { padding: var(--space-6) var(--space-4) !important; }
+    .filter-card { padding: var(--space-3) !important; }
+  }
+
+  @media (max-width: 460px) {
+    .chip { padding: 6px 11px; font-size: 12.5px; }
+    .nav .btn { padding: 8px 14px; font-size: 13px; }
+    .card-meta { font-size: 11.5px; }
+  }
+
+  /* Anything hidden by the filter script must stay hidden even though the
+     grid children are display:grid items. */
+  [hidden] { display: none !important; }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Southend Club Finder">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sports Clubs &amp; Walking Groups in Southend-on-Sea | Running, Cycling, Bowls">
+<meta property="og:description" content="Running, walking, cycling, rugby, football, athletics and bowls clubs in Southend-on-Sea. Free parkruns and rambling groups through to established local clubs.">
+<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/sport-and-active/">
+<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sports Clubs &amp; Walking Groups in Southend-on-Sea | Running, Cycling, Bowls">
+<meta name="twitter:description" content="Running, walking, cycling, rugby, football, athletics and bowls clubs in Southend-on-Sea. Free parkruns and rambling groups through to established local clubs.">
+<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="geo.region" content="GB-SOS">
+<meta name="geo.placename" content="Southend-on-Sea">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +118,7 @@
         "@type": "WebSite",
         "@id": "https://southend-club-finder.netlify.app/#website"
       },
-      "dateModified": "2026-08-13"
+      "dateModified": "2026-08-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -460,34 +508,41 @@
   ]
 }
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBR6SE31K8');
+</script>
 </head>
 <body>
 <div style="min-height:100%;background:var(--color-bg);padding-bottom:var(--space-8)">
 
-  <nav class="nav" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%">
+  <nav class="nav wrap" style="position:relative;z-index:2;width:100%">
     <a class="nav-brand" href="../../" style="font-weight:400;text-decoration:none"><span style="color:var(--color-accent);font-weight:700">Southend</span> Club &amp; Group Finder</a>
     <a href="../../">Browse all</a>
     <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="color:var(--color-bg);padding:9px 18px">Add / correct a club</a>
   </nav>
 
-  <header style="max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
+  <header class="hero wrap" style="padding-top:var(--space-6);padding-bottom:var(--space-4)">
     <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:var(--space-3)">
       <a href="../../">Home</a> <span class="text-muted">/</span> <span class="text-muted">Sport &amp; Active</span>
     </nav>
-    <h1 style="font-size:44px;margin:0 0 var(--space-3);line-height:1.08;max-width:760px">Sports clubs and active groups in Southend-on-Sea</h1>
-    <p style="font-size:17px;max-width:660px;line-height:1.6">You don’t need to be sporty to use this list – it runs from free weekly walks and a Saturday parkrun where walking the whole thing is entirely normal, up to clubs that have been racing since the 1920s. Most will let you try a session before you commit to anything.</p>
-    <p style="font-size:14px" class="text-muted"><strong>18</strong> clubs and groups listed &middot; last updated 13 August 2026</p>
+    <h1 class="cat-title" style="max-width:760px">Sports clubs and active groups in Southend-on-Sea</h1>
+    <p class="lede" style="max-width:660px">You don’t need to be sporty to use this list – it runs from free weekly walks and a Saturday parkrun where walking the whole thing is entirely normal, up to clubs that have been racing since the 1920s. Most will let you try a session before you commit to anything.</p>
+    <p style="font-size:14px" class="text-muted"><strong>18</strong> clubs and groups listed &middot; last updated 17 August 2026</p>
   </header>
 
-  <section style="max-width:1160px;margin:0 auto var(--space-6);padding:0 var(--space-4)">
+  <section class="wrap" style="margin-bottom:var(--space-6)">
     <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);display:block;margin-bottom:8px">Other categories</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="../../clubs/kids-and-family/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Kids &amp; Family</a><a href="../../clubs/social-and-friendship/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Social &amp; Friendship</a><span class="tag tag-accent" style="padding:7px 14px;border-radius:999px;font-size:13px">Sport &amp; Active</span><a href="../../clubs/support-groups/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Support groups</a><a href="../../clubs/days-out-and-free-things/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Days out / Free things</a></div>
   </section>
 
-  <main style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">
+  <main class="wrap">
     <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sport &amp; Active listings</h2>
-    <div style="display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
-        <div class="card elev-sm" style="gap:var(--space-3)">
+    <div class="card-grid">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">SMILE Walking Group</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly walking group bringing people together – free walks plus sociable extras like fish-and-chip evenings and sunrise walks at Hadleigh Castle.</p>
@@ -498,7 +553,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=SMILE%20Walk%20Southend" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">In Motion Club – Southend</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly local walking group getting people out and moving together around Shoeburyness and the seafront.</p>
@@ -509,7 +564,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/profile.php?id=61574898165650" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Southend parkrun</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A free, friendly weekly 5k at Gunners Park – run, jog, walk or volunteer. Everyone welcome, whatever your pace.</p>
@@ -520,7 +575,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.parkrun.org.uk/southend/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">South East Essex Ramblers</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly walking group with a varied programme of weekend and mid-week walks around Southend – from gentle 5-milers to longer treks. Non-members welcome to try.</p>
@@ -531,7 +586,7 @@
           </div>
           <a class="btn btn-secondary" href="https://southeastessexramblers.org.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Wheelers Cycling Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A traditional racing and leisure cycling club since 1923, welcoming all ages from 12+ – colour-coded Sunday rides to suit every speed, finishing with cake.</p>
@@ -542,7 +597,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.southendwheelers.org/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">City of Southend-on-Sea Athletic Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Athletics club founded in 1905 at Garon Park, with a Junior Academy for younger children and coached training for all abilities.</p>
@@ -553,7 +608,7 @@
           </div>
           <a class="btn btn-secondary" href="https://southendac.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Prittlewell Bowls &amp; Croquet Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A welcoming club in Priory Park offering lawn bowls and, newly for 2025, croquet – social and competitive games with free coaching and a licensed bar.</p>
@@ -564,7 +619,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.prittlewellbowls.club/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Rugby Club (Saxons)</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A community rugby club since 1870 with teams for every age and ability – minis and juniors, women’s, seniors and vets, plus non-contact touch rugby.</p>
@@ -575,7 +630,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.southendrugby.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Manor FC</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A long-running community football club playing at Southchurch Park, with a friendly local following.</p>
@@ -586,7 +641,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.southendmanorfc.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend Walking Football Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A gentler, low-impact take on football aimed at older adults – stay active, have fun and meet people at a relaxed pace.</p>
@@ -597,7 +652,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Southend%20Walking%20Football%20Club" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southchurch Croquet Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Croquet with no age or ability restrictions, played at Rayleigh Cricket Club three mornings a week. Beginners are coached from scratch.</p>
@@ -608,7 +663,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Southchurch%20Croquet%20Club%20Rayleigh" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Shoebury Park Bowls Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A parks bowls club welcoming visitors and new members through the season – free instruction from registered coaches and no obligation to join.</p>
@@ -619,7 +674,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.shoeburyparkbowlsclub.co.uk/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Essex County Bowling Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Westcliff’s best-kept secret since 1906 – two grass greens outdoors and a six-rink indoor carpet, so bowls all year round. Come and have a chat first.</p>
@@ -630,7 +685,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.essexcountybowlsclub.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Belfairs Methodist Badminton Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A friendly Tuesday-evening club for players of all standards – no leagues, just good exercise and light competition. Runs most of the year.</p>
@@ -641,7 +696,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/search/top?q=Belfairs%20Methodist%20Badminton%20Club%20Leigh%20on%20Sea" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Find on Facebook <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Trinity Football Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">One of Southend’s largest development clubs with 40+ teams from age 3 upwards – including free Trinity Cubs training sessions for 3–6 year olds.</p>
@@ -652,7 +707,7 @@
           </div>
           <a class="btn btn-secondary" href="https://trinityfc.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Southend-on-Sea &amp; EMT Cricket Club</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Cricket for boys and girls of all ages and abilities plus senior sides, based at the pavilion in Southchurch Park with winter training indoors.</p>
@@ -663,7 +718,7 @@
           </div>
           <a class="btn btn-secondary" href="https://sosemtcc.play-cricket.com/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Simply Stride / Senior Stride</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Walking sessions that fold in yoga, pilates and mindfulness techniques – weekly around Leigh, Chalkwell, Priory Park and Thorpe Bay, with gentler Senior Stride groups.</p>
@@ -674,7 +729,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.simplystride.co.uk/leigh-chalkwell/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Sport &amp; Active</span><span class="tag tag-accent">Paid</span></div>
           <h3 class="card-title" style="font-size:20px">Brazilarte Academy</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Brazilian martial arts, dance, music and art for children and adults – capoeira, jiu jitsu, percussion and CapoYoga, six days a week inside the Victoria Centre.</p>
@@ -688,18 +743,18 @@
     </div>
   </main>
 
-  <section style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
-    <div style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
+  <section class="wrap" style="margin-top:var(--space-8)">
+    <div class="promo" style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
       <div style="position:relative;max-width:560px">
         <span class="tag tag-accent-2">Help it grow</span>
-        <h2 style="font-size:32px;margin:var(--space-2) 0 var(--space-3)">Know a sport group we've missed &ndash; or spotted something wrong?</h2>
-        <p style="font-size:17px;max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
+        <h2 class="sec-title" style="margin:var(--space-2) 0 var(--space-3)">Know a sport group we've missed &ndash; or spotted something wrong?</h2>
+        <p class="lede" style="max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="margin-top:var(--space-2)">Add / correct a club <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       </div>
     </div>
   </section>
 
-  <footer style="max-width:1160px;margin:var(--space-8) auto 0;padding:var(--space-6) var(--space-4) 0;border-top:1px solid var(--color-divider)">
+  <footer class="wrap" style="margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--color-divider)">
     <div style="display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;padding-top:var(--space-4)">
       <div style="max-width:500px">
         <h2 style="font-size:18px;margin-bottom:var(--space-2)">Why this exists</h2>

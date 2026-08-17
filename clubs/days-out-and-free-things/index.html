@@ -1,41 +1,16 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-MBR6SE31K8');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Things to Do in Southend-on-Sea | Days Out &amp; Community Events</title>
 <meta name="description" content="Free events, community days out and local what’s-on guides for Southend-on-Sea - useful for school holidays and rainy weekends.">
 <link rel="canonical" href="https://southend-club-finder.netlify.app/clubs/days-out-and-free-things/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Southend Club Finder">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Free Things to Do in Southend-on-Sea | Days Out &amp; Community Events">
-<meta property="og:description" content="Free events, community days out and local what’s-on guides for Southend-on-Sea - useful for school holidays and rainy weekends.">
-<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/days-out-and-free-things/">
-<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Things to Do in Southend-on-Sea | Days Out &amp; Community Events">
-<meta name="twitter:description" content="Free events, community days out and local what’s-on guides for Southend-on-Sea - useful for school holidays and rainy weekends.">
-<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="geo.region" content="GB-SOS">
-<meta name="geo.placename" content="Southend-on-Sea">
 <link rel="stylesheet" href="../../_ds/organic-c8255c1a-c4de-495b-9750-fe9e50ab7a2f/styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;600;700&display=optional"></noscript>
 <style>
   :root {
     --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
@@ -54,7 +29,80 @@
   html, body { margin: 0; background: var(--color-bg); }
   a { color: var(--color-accent); }
   a:hover { color: var(--color-accent-700); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--space-4); }
+
+  /* Fluid headings. clamp() means no breakpoint can be missed and the
+     headline never overflows a 320px screen. */
+  .hero-title { font-size: clamp(31px, 8.6vw, 52px); margin: 0; line-height: 1.06; }
+  .cat-title  { font-size: clamp(28px, 7.4vw, 44px); margin: 0 0 var(--space-3); line-height: 1.1; }
+  .sec-title  { font-size: clamp(23px, 5.6vw, 34px); }
+  .lede       { font-size: clamp(15px, 3.6vw, 17px); line-height: 1.6; }
+
+  /* min() is load-bearing: a bare minmax(260px, 1fr) forces a 260px column
+     and overflows the viewport horizontally on a 320px phone. */
+  .card-grid {
+    display: grid; gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; padding: 7px 14px;
+    border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer;
+    font-family: var(--font-body); white-space: nowrap;
+    background: var(--color-bg); color: var(--color-text);
+    border: 1px solid var(--color-divider);
+    transition: background .12s, color .12s;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent); color: var(--color-bg);
+    border-color: var(--color-accent);
+  }
+
+  .az-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; columns: 2; column-gap: var(--space-6); }
+  .az-list li { break-inside: avoid; margin-bottom: var(--space-3); }
+
+  /* Purely decorative blurred circles. They are absolutely positioned against
+     a 1160px canvas, so on a phone they drift over the text. */
+  .deco { position: absolute; border-radius: 50%; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .deco { display: none; }
+    .az-list { columns: 1; }
+    .hero { padding-top: var(--space-4); }
+    .nav { flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-inline: var(--space-4); }
+    .nav-brand { font-size: 16px; margin-right: auto; flex: 1 1 100%; }
+    .promo { padding: var(--space-6) var(--space-4) !important; }
+    .filter-card { padding: var(--space-3) !important; }
+  }
+
+  @media (max-width: 460px) {
+    .chip { padding: 6px 11px; font-size: 12.5px; }
+    .nav .btn { padding: 8px 14px; font-size: 13px; }
+    .card-meta { font-size: 11.5px; }
+  }
+
+  /* Anything hidden by the filter script must stay hidden even though the
+     grid children are display:grid items. */
+  [hidden] { display: none !important; }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Southend Club Finder">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Free Things to Do in Southend-on-Sea | Days Out &amp; Community Events">
+<meta property="og:description" content="Free events, community days out and local what’s-on guides for Southend-on-Sea - useful for school holidays and rainy weekends.">
+<meta property="og:url" content="https://southend-club-finder.netlify.app/clubs/days-out-and-free-things/">
+<meta property="og:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Southend Club Finder - social clubs and community groups in Southend-on-Sea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Things to Do in Southend-on-Sea | Days Out &amp; Community Events">
+<meta name="twitter:description" content="Free events, community days out and local what’s-on guides for Southend-on-Sea - useful for school holidays and rainy weekends.">
+<meta name="twitter:image" content="https://southend-club-finder.netlify.app/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="geo.region" content="GB-SOS">
+<meta name="geo.placename" content="Southend-on-Sea">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +118,7 @@
         "@type": "WebSite",
         "@id": "https://southend-club-finder.netlify.app/#website"
       },
-      "dateModified": "2026-08-13"
+      "dateModified": "2026-08-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -180,34 +228,41 @@
   ]
 }
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBR6SE31K8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBR6SE31K8');
+</script>
 </head>
 <body>
 <div style="min-height:100%;background:var(--color-bg);padding-bottom:var(--space-8)">
 
-  <nav class="nav" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%">
+  <nav class="nav wrap" style="position:relative;z-index:2;width:100%">
     <a class="nav-brand" href="../../" style="font-weight:400;text-decoration:none"><span style="color:var(--color-accent);font-weight:700">Southend</span> Club &amp; Group Finder</a>
     <a href="../../">Browse all</a>
     <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="color:var(--color-bg);padding:9px 18px">Add / correct a club</a>
   </nav>
 
-  <header style="max-width:1160px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-4)">
+  <header class="hero wrap" style="padding-top:var(--space-6);padding-bottom:var(--space-4)">
     <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:var(--space-3)">
       <a href="../../">Home</a> <span class="text-muted">/</span> <span class="text-muted">Days out / Free things</span>
     </nav>
-    <h1 style="font-size:44px;margin:0 0 var(--space-3);line-height:1.08;max-width:760px">Free days out and things to do in Southend-on-Sea</h1>
-    <p style="font-size:17px;max-width:660px;line-height:1.6">Community event organisers and local what’s-on guides rather than one-off listings, so this stays useful all year instead of going stale by next month. Between them they cover holiday clubs, seasonal events and small neighbourhood things.</p>
-    <p style="font-size:14px" class="text-muted"><strong>4</strong> clubs and groups listed &middot; last updated 13 August 2026</p>
+    <h1 class="cat-title" style="max-width:760px">Free days out and things to do in Southend-on-Sea</h1>
+    <p class="lede" style="max-width:660px">Community event organisers and local what’s-on guides rather than one-off listings, so this stays useful all year instead of going stale by next month. Between them they cover holiday clubs, seasonal events and small neighbourhood things.</p>
+    <p style="font-size:14px" class="text-muted"><strong>4</strong> clubs and groups listed &middot; last updated 17 August 2026</p>
   </header>
 
-  <section style="max-width:1160px;margin:0 auto var(--space-6);padding:0 var(--space-4)">
+  <section class="wrap" style="margin-bottom:var(--space-6)">
     <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);display:block;margin-bottom:8px">Other categories</span>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="../../clubs/kids-and-family/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Kids &amp; Family</a><a href="../../clubs/social-and-friendship/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Social &amp; Friendship</a><a href="../../clubs/sport-and-active/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Sport &amp; Active</a><a href="../../clubs/support-groups/" class="tag tag-outline" style="padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none">Support groups</a><span class="tag tag-accent" style="padding:7px 14px;border-radius:999px;font-size:13px">Days out / Free things</span></div>
   </section>
 
-  <main style="max-width:1160px;margin:0 auto;padding:0 var(--space-4)">
+  <main class="wrap">
     <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Days out / Free things listings</h2>
-    <div style="display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
-        <div class="card elev-sm" style="gap:var(--space-3)">
+    <div class="card-grid">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Days out / Free things</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Project Southchurch</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">Community events for all ages across the Southchurch area.</p>
@@ -218,7 +273,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.projectsouthchurch.org.uk/events" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Days out / Free things</span><span class="tag tag-accent-2">Free</span></div>
           <h3 class="card-title" style="font-size:20px">Mum’s Guide to Southend</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A local directory of what’s on – events, activities, holiday clubs and family support, with a big summer guide.</p>
@@ -229,7 +284,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.mumsguideto.co.uk/southend/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Days out / Free things</span><span class="tag tag-accent-2">Free</span><span class="tag tag-neutral">Charity-run</span></div>
           <h3 class="card-title" style="font-size:20px">Southend-on-Sea Pride</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">The local Pride charity – a family-friendly festival, an LGBTQ+ march and events through the year celebrating and supporting queer Southend.</p>
@@ -240,7 +295,7 @@
           </div>
           <a class="btn btn-secondary" href="https://www.facebook.com/SouthendonSeaPride/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;background:var(--color-accent-100);color:var(--color-accent-800);border-color:var(--color-accent-200)">Visit website <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
         </div>
-        <div class="card elev-sm" style="gap:var(--space-3)">
+        <div class="card elev-sm club-card" style="gap:var(--space-3)">
           <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-outline">Days out / Free things</span></div>
           <h3 class="card-title" style="font-size:20px">The Jazz Centre UK</h3>
           <p class="card-body" style="font-size:14px;line-height:1.5">A jazz museum and cultural hub at the Beecroft Gallery – heritage collections from famous musicians, live events and workshops, and a big library of books, vinyl and CDs to browse.</p>
@@ -254,18 +309,18 @@
     </div>
   </main>
 
-  <section style="max-width:1160px;margin:var(--space-8) auto 0;padding:0 var(--space-4)">
-    <div style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
+  <section class="wrap" style="margin-top:var(--space-8)">
+    <div class="promo" style="position:relative;background:var(--color-accent-2-100);border-radius:calc(var(--radius-lg) * 1.15);padding:var(--space-8) var(--space-6);overflow:hidden">
       <div style="position:relative;max-width:560px">
         <span class="tag tag-accent-2">Help it grow</span>
-        <h2 style="font-size:32px;margin:var(--space-2) 0 var(--space-3)">Know a days group we've missed &ndash; or spotted something wrong?</h2>
-        <p style="font-size:17px;max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
+        <h2 class="sec-title" style="margin:var(--space-2) 0 var(--space-3)">Know a days group we've missed &ndash; or spotted something wrong?</h2>
+        <p class="lede" style="max-width:480px">This directory grows from the people who use it. If there's a friendly local group that helped you feel at home, add it so the next new family finds it too.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdw6dbnOPkQU525b0FPLennjorI6yctRwg28qBhkhJ0S43EKQ/viewform?usp=publish-editor" target="_blank" rel="noopener" style="margin-top:var(--space-2)">Add / correct a club <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
       </div>
     </div>
   </section>
 
-  <footer style="max-width:1160px;margin:var(--space-8) auto 0;padding:var(--space-6) var(--space-4) 0;border-top:1px solid var(--color-divider)">
+  <footer class="wrap" style="margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--color-divider)">
     <div style="display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:space-between;padding-top:var(--space-4)">
       <div style="max-width:500px">
         <h2 style="font-size:18px;margin-bottom:var(--space-2)">Why this exists</h2>

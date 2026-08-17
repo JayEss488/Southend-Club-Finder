@@ -1,5 +1,9 @@
 /* Organic — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
-@import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
+
+/* Fonts are NOT @imported here. A CSS @import cannot begin downloading until
+   this stylesheet has itself downloaded and parsed, which put the whole font
+   request one hop further down the critical path. The pages now request them
+   directly in <head> via rel=preload. See font_links() in build.py. */
 
 :root {
   --color-bg: #f5ead8;
@@ -41,9 +45,11 @@
   --color-accent-2-800: #3d472b;
   --color-accent-2-900: #272e1b;
 
-  --font-heading: "Caprasimo", system-ui, sans-serif;
-  --font-heading-weight: 400;
-  --font-body: "Figtree", system-ui, sans-serif;
+  /* Caprasimo was loaded on every page and then immediately overridden by the
+     site theme, so it was downloaded and never painted. Removed. */
+  --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading-weight: 600;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --space-1: 4.4px;
   --space-2: 8.8px;
